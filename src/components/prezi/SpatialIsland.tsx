@@ -10,6 +10,7 @@ import { INSTITUTION_INFO } from '../../data/presentationPart1';
 import { SpatialNodeConfig } from '../../data/spatialLayout';
 import { DriveVideo, PresentationSlide, SlideImage } from '../../types/presentation';
 import {
+  CenterMetaBanner,
   CentrosBaseWidget,
   CresePillarsWidget,
   CultureSplitWidget,
@@ -284,21 +285,49 @@ export function SpatialIsland({
               </div>
             )}
 
-            {/* ========= SLIDES 12 & 13: SALA DE CINE GOOGLE DRIVE ========= */}
+            {/* ========= SLIDES CON VIDEO (12, 13, 37, 38, 46) ========= */}
             {isVideoSlide && slide.videos && (
               <div className="relative z-10 flex h-full flex-col justify-between p-6">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#C85A32]">
-                    <Film className="h-4 w-4" />
-                    {slide.hook} · {slide.videos.length} Videos en Google Drive
-                  </span>
-                  <h2 className="font-serif-display text-2xl font-bold text-[#1D3557]">
-                    {slide.title}
-                  </h2>
-                  {slide.paragraphs[0] && (
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                      {slide.paragraphs[0]}
-                    </p>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="max-w-4xl flex-1">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#C85A32]">
+                      <Film className="h-4 w-4" />
+                      {slide.hook} · {slide.videos.length}{' '}
+                      {slide.videos.length === 1 ? 'Video en Google Drive' : 'Videos en Google Drive'}
+                    </span>
+                    {slide.question && (
+                      <p className="mt-1 text-xs font-bold uppercase tracking-wide text-[#0F6B4B]">
+                        {slide.question}
+                      </p>
+                    )}
+                    <h2 className="font-serif-display text-2xl font-bold text-[#1D3557]">
+                      {slide.title}
+                    </h2>
+                    {slide.paragraphs.length > 0 && (
+                      <div className="mt-1.5 space-y-1 text-xs leading-relaxed text-slate-600">
+                        {slide.paragraphs.map((p, idx) => (
+                          <p key={idx}>{p}</p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {slide.images.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onInspectImages(
+                          slide.images,
+                          0,
+                          `Diapositiva ${slide.slideNumber} — ${slide.title}`
+                        );
+                      }}
+                      className="inline-flex shrink-0 items-center gap-2 rounded-2xl border border-[#DFD7C8] bg-white px-3.5 py-2 text-xs font-bold text-[#1D3557] shadow-xs transition hover:border-[#0F6B4B]"
+                    >
+                      <Expand className="h-3.5 w-3.5 text-[#0F6B4B]" />
+                      Ver Collage ({slide.images.length})
+                    </button>
                   )}
                 </div>
 
@@ -338,6 +367,8 @@ export function SpatialIsland({
                     <h2 className="mt-1.5 font-serif-display text-2xl font-bold leading-tight text-[#1D3557]">
                       {slide.title}
                     </h2>
+
+                    {slide.centerMeta && <CenterMetaBanner meta={slide.centerMeta} />}
 
                     <div className="mt-3 space-y-2 text-[13.5px] leading-relaxed text-slate-700">
                       {slide.paragraphs.map((p, idx) => (

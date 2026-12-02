@@ -1,19 +1,20 @@
-# La Fábrica de Sueños — Presentación Espacial Estilo Prezi (I.E. El Águila)
+# La Fábrica de Sueños — I.E. El Águila | PTAFI 3.0 (2024–2026)
 
-Presentación interactiva con **lienzo espacial 2D estilo Prezi** (pan, zoom, vuelo cinemático entre paradas y mapa de constelaciones), desarrollada para la **Institución Educativa El Águila** (Belalcázar, Caldas) sobre el programa **PTAFI 3.0** y la estrategia **CRESE**.
+Presentación narrativa interactiva estilo Prezi (canvas espacial 2D con paneo, zoom, vista panorámica y versión optimizada para dispositivos móviles) diseñada para directivos escolares, comunidad educativa y seguimiento del programa **PTAFI 3.0** en la **Institución Educativa El Águila** (Belalcázar, Caldas).
 
-> **Estado:** Parte 1 completada (16 diapositivas + Mirador Ejecutivo de Resultados y 7 videos embebidos de Google Drive).
+## Cobertura de la edición completa
 
-## Características principales
+- **46 diapositivas integradas** (Diapositivas 1 a 46, con los dos bloques de La Zainera unificados en la Diapositiva 37 y toponimia/nombres propios preservados).
+- **31 paradas espaciales** organizadas en un mapa topográfico 2D (`8800 × 6200`) por 6 etapas, agrupando centros afines y roles de apoyo en **6 estaciones interactivas con pestañas** + **Mirador Ejecutivo** al final de la ruta.
+- **14 videos en Google Drive** reproducibles directamente mediante reproductor embebido (`/preview`), modal tipo cine y enlace directo a Drive (optimizados también para vista móvil).
+- **61 imágenes locales** servidas desde `public/slides/` con transiciones de entrada diferenciadas.
+- **Mirador Ejecutivo (2024–2026)** con matriz de centros de interés, síntesis directiva, filtros por etapa o video y salto directo a cada diapositiva.
 
-- **Lienzo Espacial 2D Estilo Prezi (`PreziStage`):**
-  - Vuelo animado con `translate3d` y `scale` a través de una ruta montañosa curva que conecta las **17 paradas** (Diapositivas 1–16 + Mirador Ejecutivo).
-  - **Vista Panorama:** aléjate con un clic (`0` o `O`) para ver todo el mapa de etapas en pantalla, arrastra el fondo para explorar y usa la rueda del mouse para hacer zoom libre.
-  - **Atajos para exponer en vivo:** `→` / `Espacio` (siguiente), `←` (anterior), `0` (Panorama), `F` (pantalla completa).
-- **Islas Interactivas (cero diapositivas estáticas):**
-  - Selector cultural interactivo (**70% Emberá Chamí / 30% Campesinos mestizos**), red interactiva de **7 sedes**, pilares **CRESE**, rueda de los **6 Centros de Interés** base y marcos fotográficos ampliables con visor *lightbox*.
-- **Sala de Cine Google Drive (`<iframe>`):** Reproducción integrada de los 7 videos de Centros de Interés directamente sobre el lienzo o en modal de pantalla cine.
-- **Mirador Ejecutivo de Resultados y Análisis:** Gráficos SVG interactivos de matrícula, cobertura en sedes y matriz CRESE, estructurado modularmente (`src/data/presentationPart1.ts`, `src/data/analyticsPart1.ts`, `src/data/spatialLayout.ts`) para sumar la **Parte 2** fácilmente.
+## Tecnologías
+
+- **React 19 + TypeScript + Vite**
+- **Tailwind CSS v4**
+- **Lucide React** para iconografía
 
 ## Desarrollo local
 
@@ -26,11 +27,12 @@ npm run dev
 
 ```bash
 npm run build
+npm run preview
 ```
 
 ## Despliegue gratuito desde GitHub en Vercel
 
-1. Sube esta carpeta a un repositorio en GitHub.
-2. En [vercel.com](https://vercel.com), elige **Add New → Project** e importa el repositorio.
-3. Vercel detectará Vite automáticamente (`npm run build`, carpeta `dist`, y `vercel.json`).
-4. Haz clic en **Deploy**.
+1. Sube este repositorio a GitHub.
+2. En [Vercel](https://vercel.com/), selecciona **Add New Project** e importa el repositorio.
+3. Vercel detectará automáticamente Vite mediante `vercel.json` (`npm run build`, directorio de salida `dist`).
+4. Haz clic en **Deploy** para publicar la presentación con HTTPS automático.

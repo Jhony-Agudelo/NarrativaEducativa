@@ -25,115 +25,155 @@ export const SEDES_NAMED_LIST = [
 
 export interface CenterComparisonItem {
   name: string;
-  stage: '2024 (Base)' | '2024–2025 (Video)' | '2025 (Innovación)';
+  stage: '2026 (Activo)' | '2024–2025 (Video)' | '2025 (Innovación)';
   pillar: string;
-  hasVideo: boolean;
-  creseDimension: string;
+  leaderOrDetail: string;
+  videoId?: string;
+  slideJump?: number;
 }
 
 export const CENTROS_MATRIX: CenterComparisonItem[] = [
   {
+    name: 'Manitos Emprendedoras: Creo, Vendo y Aprendo',
+    stage: '2026 (Activo)',
+    pillar: 'Emprendimiento · La Betulia (0.°–5.°)',
+    leaderOrDetail: 'Claudia Patricia Bañol Largo',
+    slideJump: 19,
+  },
+  {
+    name: 'Pajareando',
+    stage: '2026 (Activo)',
+    pillar: 'CRESE / PRAE · La Elvira (0.°–4.°)',
+    leaderOrDetail: 'Paola Andrea Mejía Gil',
+    slideJump: 20,
+  },
+  {
+    name: 'Gotitas',
+    stage: '2026 (Activo)',
+    pillar: 'CRESE / Hídrico · La Zainera (0.°–5.°)',
+    leaderOrDetail: 'Luz Marina Gálvez Álzate',
+    slideJump: 22,
+  },
+  {
+    name: 'Danzando con Nuestras Raíces',
+    stage: '2026 (Activo)',
+    pillar: 'Danzas · Resguardo Totumal (0.°–5.°)',
+    leaderOrDetail: 'Paula Andrea Degrama Maigara',
+    videoId: 'producto-danza-2026',
+    slideJump: 24,
+  },
+  {
     name: 'Volando con Notas de Paz',
-    stage: '2024–2025 (Video)',
-    pillar: 'Música, banda y paz',
-    hasVideo: true,
-    creseDimension: 'Reconciliación y convivencia',
+    stage: '2026 (Activo)',
+    pillar: 'Banda Musical · Primaria a 11.°',
+    leaderOrDetail: 'Juan Sebastián Gutiérrez Molina',
+    videoId: 'volando-notas-paz',
+    slideJump: 26,
+  },
+  {
+    name: 'Chirimía Autóctona y sus Danceras',
+    stage: '2026 (Activo)',
+    pillar: 'Cultura Indígena · La Cascada (3.°–5.°)',
+    leaderOrDetail: 'Leonidas Morales Morales',
+    slideJump: 27,
+  },
+  {
+    name: 'Mil Miradas de Colores',
+    stage: '2026 (Activo)',
+    pillar: 'Artes Plásticas · Simón Bolívar (0.°–9.°)',
+    leaderOrDetail: 'Wilson Sucre Niaza & Sindy T. Nevaregama',
+    slideJump: 28,
   },
   {
     name: 'El Juego es Nuestro',
-    stage: '2024–2025 (Video)',
-    pillar: 'Deporte y recreación',
-    hasVideo: true,
-    creseDimension: 'Socioemocional y trayectorias',
-  },
-  {
-    name: 'El Jardín de la Vida',
-    stage: '2024–2025 (Video)',
-    pillar: 'Huerta y territorio',
-    hasVideo: true,
-    creseDimension: 'Cambio climático y ambiente',
-  },
-  {
-    name: 'Danzando, Danzando Vamos Sumando / Danza',
-    stage: '2024–2025 (Video)',
-    pillar: 'Expresión corporal y cultura',
-    hasVideo: true,
-    creseDimension: 'Antirracista e interculturalidad',
+    stage: '2026 (Activo)',
+    pillar: 'Deporte · Simón Bolívar (0.°–9.°)',
+    leaderOrDetail: 'Wilken Isnel & Emerson Sucre Morales',
+    videoId: 'juego-es-nuestro',
+    slideJump: 29,
   },
   {
     name: 'Voces Brillantes',
-    stage: '2024–2025 (Video)',
-    pillar: 'Oralidad y lectura',
-    hasVideo: true,
-    creseDimension: 'Ciudadanía y participación',
+    stage: '2026 (Activo)',
+    pillar: 'Canto y Guitarra · Primaria a 11.°',
+    leaderOrDetail: 'Francia Lucía Puerta Castro',
+    videoId: 'producto-voces-brillantes-2026',
+    slideJump: 30,
+  },
+  {
+    name: 'El Jardín de la Vida',
+    stage: '2026 (Activo)',
+    pillar: 'Huerta PRAE · Simón Bolívar (Prim.–9.°)',
+    leaderOrDetail: 'Ángela Patricia Ogari González',
+    videoId: 'jardin-de-la-vida',
+    slideJump: 31,
+  },
+  {
+    name: 'Dai Bedea Kurisia (Voces del Territorio)',
+    stage: '2026 (Activo)',
+    pillar: 'LEO y Teatro Emberá · Simón Bolívar (8.°–9.°)',
+    leaderOrDetail: 'Yony Fernando Cardona Cardona',
+    slideJump: 32,
+  },
+  {
+    name: 'Hábitos de Vida Saludable',
+    stage: '2026 (Activo)',
+    pillar: 'CRESE y Salud · Sede Principal (6.°–11.°)',
+    leaderOrDetail: 'Santiago Maya Cardona',
+    slideJump: 33,
+  },
+  {
+    name: 'Historia',
+    stage: '2026 (Activo)',
+    pillar: 'Memoria Histórica · Sede Principal (6.°–11.°)',
+    leaderOrDetail: 'Lina Marcela García Zuleta',
+    videoId: 'historia',
+    slideJump: 34,
+  },
+  {
+    name: 'Metamorfosis Verde',
+    stage: '2026 (Activo)',
+    pillar: 'PRAE y Mariposario · Simón Bolívar (7.°–9.°)',
+    leaderOrDetail: 'Gerardo Antonio González López',
+    slideJump: 35,
   },
   {
     name: 'El Club del Agua',
     stage: '2024–2025 (Video)',
-    pillar: 'Ciencia hídrica local',
-    hasVideo: true,
-    creseDimension: 'Cambio climático',
-  },
-  {
-    name: 'Historia',
-    stage: '2024–2025 (Video)',
-    pillar: 'Memoria y museos escolares',
-    hasVideo: true,
-    creseDimension: 'Pensamiento histórico y paz',
-  },
-  {
-    name: 'Mil Miradas de Colores',
-    stage: '2024 (Base)',
-    pillar: 'Artes visuales y plásticas',
-    hasVideo: false,
-    creseDimension: 'Expresión emocional',
-  },
-  {
-    name: 'Sumando, Sumando las Cuentas Voy Desarrollando',
-    stage: '2024 (Base)',
-    pillar: 'Matemática vivencial',
-    hasVideo: false,
-    creseDimension: 'Pensamiento lógico en contexto',
+    pillar: 'Ciencia Hídrica Local CRESE',
+    leaderOrDetail: 'Evidencia audiovisual 2024–2025',
+    videoId: 'club-del-agua',
+    slideJump: 12,
   },
   {
     name: 'Robótica «Futuros Ingeniosos»',
     stage: '2025 (Innovación)',
-    pillar: 'STEM y robótica educativa',
-    hasVideo: false,
-    creseDimension: 'Innovación (Ganadores campamento)',
+    pillar: 'STEM y Robótica Educativa',
+    leaderOrDetail: 'Ganadores convocatoria campamento',
+    slideJump: 16,
   },
 ];
 
-export const CENTER_VIDEO_MAP: Record<string, string> = {
-  'Volando con Notas de Paz': 'volando-notas-paz',
-  'El Juego es Nuestro': 'juego-es-nuestro',
-  'El Jardín de la Vida': 'jardin-de-la-vida',
-  'Danzando, Danzando Vamos Sumando / Danza': 'danza',
-  'Voces Brillantes': 'voces-brillantes',
-  'El Club del Agua': 'club-del-agua',
-  Historia: 'historia',
-};
-
 export const EXECUTIVE_ANALYSIS_INSIGHTS = [
   {
-    id: 'cobertura-equidad',
-    title: 'Equidad territorial en 7 sedes dispersas',
-    metric: '5 de 7 sedes unitarias',
+    id: 'institucionalizacion-2026',
+    title: 'Institucionalización curricular en horario 2026',
+    metric: '14 Centros activos',
     analysis:
-      'El acompañamiento situado y las rodas pedagógicas evitaron que los centros de interés se concentraran solo en la sede principal, llevando dotación y tutoría a Alto Bonito, La Betulia, La Cascada, La Elvira, La Zainera y Simón Bolívar.',
+      'Los Centros de Interés pasaron de iniciativa piloto (2024) a integrarse formalmente al horario académico 2026 en todas las sedes, cubriendo desde preescolar hasta 11.° con 16+ docentes líderes.',
   },
   {
-    id: 'pertinencia-intercultural',
-    title: 'Pertinencia intercultural Emberá Chamí – Mestiza',
-    metric: '70% / 30%',
+    id: 'gobernanza-qsqs',
+    title: 'Incidencia en PEI, SIEE, QSQS y justicia restaurativa',
+    metric: '374 Est. · 7 Sedes',
     analysis:
-      'La articulación entre docentes dinamizadores Emberá y docentes mestizos («cajuma») permitió que danza, cerámica, tejidos, cestería y museos históricos integraran el saber ancestral al currículo sin desconectar a los estudiantes de su identidad.',
+      'El tutor Luis Carlos Palacios articuló la prueba QSQS, la resignificación del PEI, SIEE y Manual de Convivencia, el tránsito armónico, la inclusión y las escuelas de padres.',
   },
   {
-    id: 'gestion-externa',
-    title: 'Capacidad de apalancamiento y proyección externa',
-    metric: '4 gestiones estratégicas',
+    id: 'resiliencia-prioridades',
+    title: 'Resiliencia ante sismo y prioridades urgentes 2027',
+    metric: '10–24 Ago · Brasil',
     analysis:
-      'Más allá del aula, la gestión del tutor ante el Ingenio Risaralda y convocatorias nacionales (Tecnologías Para Aprender, Reto CRESE y el campamento ganado de Robótica «Futuros Ingeniosos») amplió recursos y visibilidad departamental.',
+      'La respuesta ante el sismo 7,4 del 10 de agosto mantuvo el PAE y guías emocionales hasta el retorno del 24 de agosto. Quedan priorizados el Asentamiento Brasil (infraestructura) y el diálogo intercultural sobre el Jai.',
   },
 ];

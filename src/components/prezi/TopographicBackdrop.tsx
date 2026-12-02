@@ -23,7 +23,6 @@ export function TopographicBackdrop({ activeStopId }: TopographicBackdropProps) 
         background: 'linear-gradient(155deg, #051612 0%, #09221D 38%, #0B2033 72%, #071915 100%)',
       }}
     >
-      {/* Clean GPU-friendly Vector Mountain Contours & Flight Path (No Gaussian/SVG blurs) */}
       <svg
         viewBox={`0 0 ${WORLD_WIDTH} ${WORLD_HEIGHT}`}
         className="absolute inset-0 h-full w-full"
@@ -32,35 +31,41 @@ export function TopographicBackdrop({ activeStopId }: TopographicBackdropProps) 
         <defs>
           <linearGradient id="flightGlow" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#34D399" />
-            <stop offset="35%" stopColor="#FBBF24" />
-            <stop offset="70%" stopColor="#FB7185" />
+            <stop offset="28%" stopColor="#FBBF24" />
+            <stop offset="55%" stopColor="#38BDF8" />
+            <stop offset="80%" stopColor="#FB7185" />
             <stop offset="100%" stopColor="#34D399" />
           </linearGradient>
         </defs>
 
-        {/* Mountain Ridge Contours */}
+        {/* Mountain Ridge Contours across the 6 Tiers */}
         <path
-          d="M -100 1100 Q 1200 840 2800 1110 T 5600 1000 T 7100 1150"
+          d="M -100 1090 Q 1600 840 3800 1100 T 7200 980 T 8900 1130"
           stroke="rgba(52, 211, 153, 0.1)"
           strokeWidth="3"
         />
         <path
-          d="M -100 2110 Q 1500 1840 3300 2150 T 5900 1980 T 7100 2180"
+          d="M -100 2070 Q 1900 1810 4200 2110 T 7400 1960 T 8900 2140"
           stroke="rgba(147, 197, 253, 0.1)"
           strokeWidth="3"
         />
         <path
-          d="M -100 3140 Q 1600 3380 3500 3110 T 6000 3280 T 7100 3120"
+          d="M -100 3090 Q 2100 3320 4500 3070 T 7600 3210 T 8900 3080"
           stroke="rgba(251, 191, 36, 0.1)"
           strokeWidth="3"
         />
         <path
-          d="M -100 4140 Q 1800 3900 3500 4140 T 7100 4060"
+          d="M -100 4060 Q 2200 3830 4400 4080 T 7600 3960 T 8900 4090"
+          stroke="rgba(103, 232, 249, 0.1)"
+          strokeWidth="3"
+        />
+        <path
+          d="M -100 5040 Q 2200 5260 4400 5030 T 7600 5160 T 8900 5050"
           stroke="rgba(52, 211, 153, 0.12)"
           strokeWidth="3"
         />
 
-        {/* Soft Halo Track (lightweight opacity stroke, zero filter shader) */}
+        {/* Soft Halo Track */}
         <path
           d={flightPathD}
           stroke="url(#flightGlow)"
@@ -77,7 +82,7 @@ export function TopographicBackdrop({ activeStopId }: TopographicBackdropProps) 
           strokeLinecap="round"
         />
 
-        {/* Dashed Golden Trail (static vector, zero continuous repaint) */}
+        {/* Dashed Golden Trail */}
         <path
           d={flightPathD}
           stroke="url(#flightGlow)"
@@ -94,15 +99,15 @@ export function TopographicBackdrop({ activeStopId }: TopographicBackdropProps) 
               key={stop.id}
               cx={stop.x}
               cy={stop.y}
-              r={isCurrent ? 390 : 310}
+              r={isCurrent ? 410 : 320}
               fill={stop.accentHex}
-              fillOpacity={isCurrent ? 0.1 : 0.04}
+              fillOpacity={isCurrent ? 0.11 : 0.04}
             />
           );
         })}
       </svg>
 
-      {/* Constellation Region Headers (no backdrop-blur inside scaled world) */}
+      {/* Constellation Region Headers */}
       {CONSTELLATION_LABELS.map((region) => (
         <div
           key={region.title}
@@ -110,7 +115,7 @@ export function TopographicBackdrop({ activeStopId }: TopographicBackdropProps) 
           style={{ left: region.x, top: region.y }}
         >
           <span
-            className="text-xl font-extrabold tracking-[0.22em] uppercase"
+            className="text-xl font-extrabold tracking-[0.2em] uppercase"
             style={{ color: region.color }}
           >
             {region.title}

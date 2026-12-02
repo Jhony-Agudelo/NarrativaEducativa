@@ -1,26 +1,40 @@
 import { useMemo, useState } from 'react';
-import { BarChart3, CheckCircle2, Compass, MapPin, Play, Sparkles, TrendingUp } from 'lucide-react';
 import {
-  CENTER_VIDEO_MAP,
+  ArrowUpRight,
+  BarChart3,
+  CheckCircle2,
+  Compass,
+  MapPin,
+  Play,
+  Sparkles,
+  TrendingUp,
+} from 'lucide-react';
+import {
   CENTROS_MATRIX,
   EXECUTIVE_ANALYSIS_INSIGHTS,
   SEDES_COVERAGE_BREAKDOWN,
   SEDES_NAMED_LIST,
 } from '../../data/analyticsPart1';
-import { DRIVE_VIDEOS } from '../../data/presentationPart1';
+import { ALL_DRIVE_VIDEOS } from '../../data/presentationPart2';
 import { SpatialNodeConfig } from '../../data/spatialLayout';
 import { DriveVideo } from '../../types/presentation';
 
 interface AnalyticsBodyProps {
   compact?: boolean;
   onOpenVideoTheater: (video: DriveVideo) => void;
+  onJumpToSlide?: (slideNumber: number) => void;
 }
 
-export function AnalyticsBody({ compact = false, onOpenVideoTheater }: AnalyticsBodyProps) {
-  const [filterTab, setFilterTab] = useState<'Todos' | 'Con video'>('Todos');
+export function AnalyticsBody({
+  compact = false,
+  onOpenVideoTheater,
+  onJumpToSlide,
+}: AnalyticsBodyProps) {
+  const [filterTab, setFilterTab] = useState<'Todos' | '2026' | 'Con video'>('Todos');
 
   const filteredCentros = useMemo(() => {
-    if (filterTab === 'Con video') return CENTROS_MATRIX.filter((c) => c.hasVideo);
+    if (filterTab === '2026') return CENTROS_MATRIX.filter((c) => c.stage === '2026 (Activo)');
+    if (filterTab === 'Con video') return CENTROS_MATRIX.filter((c) => Boolean(c.videoId));
     return CENTROS_MATRIX;
   }, [filterTab]);
 
@@ -101,7 +115,7 @@ export function AnalyticsBody({ compact = false, onOpenVideoTheater }: Analytics
         <div className="flex flex-1 flex-col justify-between rounded-2xl border border-[#E4DDD0] bg-white p-4 shadow-2xs">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-wider text-[#1D3557]">
-              Cobertura Territorial (7 Sedes)
+              Cobertura Territorial (7 Sedes + Asent. Brasil)
             </p>
             <div className="mt-2.5 space-y-2.5">
               {SEDES_COVERAGE_BREAKDOWN.map((row, idx) => (
@@ -128,13 +142,17 @@ export function AnalyticsBody({ compact = false, onOpenVideoTheater }: Analytics
           <div className="mt-3 border-t border-[#F0ECE2] pt-3">
             <p className="mb-1.5 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">
               <MapPin className="h-3 w-3 text-[#C85A32]" />
-              Red institucional con acompañamiento
+              Red institucional acompañada 2024–2026
             </p>
             <div className="flex flex-wrap gap-1.5">
-              {SEDES_NAMED_LIST.map((sede) => (
+              {[...SEDES_NAMED_LIST, 'Asentamiento Brasil'].map((sede) => (
                 <span
                   key={sede}
-                  className="rounded-lg border border-[#E6DFD3] bg-[#FAF8F4] px-2 py-0.5 text-[11px] font-semibold text-[#1D3557]"
+                  className={`rounded-lg border px-2 py-0.5 text-[10.5px] font-semibold ${
+                    sede === 'Asentamiento Brasil'
+                      ? 'border-amber-300 bg-amber-50 text-amber-900'
+                      : 'border-[#E6DFD3] bg-[#FAF8F4] text-[#1D3557]'
+                  }`}
                 >
                   {sede}
                 </span>
@@ -144,7 +162,7 @@ export function AnalyticsBody({ compact = false, onOpenVideoTheater }: Analytics
         </div>
       </div>
 
-      {/* Column 2: 3 Full Executive Insights + Part 2 Modular Roadmap */}
+      {/* Column 2: 3 Full Executive Insights + 2024–2026 Summary Banner */}
       <div className={compact ? 'flex flex-col gap-3' : 'col-span-4 flex flex-col justify-between gap-2.5'}>
         <div className="flex flex-1 flex-col justify-between gap-2.5">
           {EXECUTIVE_ANALYSIS_INSIGHTS.map((item) => (
@@ -171,31 +189,31 @@ export function AnalyticsBody({ compact = false, onOpenVideoTheater }: Analytics
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-300">
               <Sparkles className="h-3.5 w-3.5" />
-              Parte 1 (Diapositivas 1–16)
+              Cierre Integral 2024–2026
             </div>
             <p className="mt-0.5 text-[11px] leading-snug text-white/90">
-              Estructura modular lista para incorporar nuevas paradas y métricas en{' '}
-              <strong>Parte 2</strong>.
+              <strong>46 diapositivas</strong> integradas · <strong>14 videos Drive</strong> activos ·
+              Proyección de mejora continua <strong>2027</strong>.
             </p>
           </div>
           <Compass className="h-6 w-6 shrink-0 text-emerald-300" />
         </div>
       </div>
 
-      {/* Column 3: Full 10 Centros de Interés Matrix (all visible without hidden scroll!) */}
-      <div className={compact ? 'flex flex-col gap-3' : 'col-span-4 flex flex-col'}>
-        <div className="flex h-full flex-col rounded-2xl border border-[#E4DDD0] bg-white p-4 shadow-2xs">
+      {/* Column 3: Full 2024–2026 Centros Directory */}
+      <div className={compact ? 'flex flex-col gap-3' : 'col-span-4 flex flex-col overflow-hidden'}>
+        <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#E4DDD0] bg-white p-4 shadow-2xs">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#F0ECE2] pb-2.5">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-wider text-[#C85A32]">
-                Ecosistema Curricular CRESE
+                Directorio 2024–2026
               </p>
               <h4 className="text-sm font-extrabold text-[#1D3557]">
                 Centros de Interés ({filteredCentros.length})
               </h4>
             </div>
             <div className="flex gap-1">
-              {(['Todos', 'Con video'] as const).map((t) => (
+              {(['Todos', '2026', 'Con video'] as const).map((t) => (
                 <button
                   key={t}
                   type="button"
@@ -203,7 +221,7 @@ export function AnalyticsBody({ compact = false, onOpenVideoTheater }: Analytics
                     e.stopPropagation();
                     setFilterTab(t);
                   }}
-                  className={`rounded-lg px-2.5 py-1 text-[10px] font-bold transition ${
+                  className={`rounded-lg px-2 py-1 text-[10px] font-bold transition ${
                     filterTab === t
                       ? 'bg-[#1D3557] text-white'
                       : 'bg-[#F4F1EA] text-slate-700'
@@ -215,10 +233,14 @@ export function AnalyticsBody({ compact = false, onOpenVideoTheater }: Analytics
             </div>
           </div>
 
-          <div className="mt-2.5 flex flex-1 flex-col justify-between gap-1.5">
+          <div
+            data-allow-scroll
+            className={`mt-2.5 space-y-1.5 ${compact ? '' : 'flex-1 overflow-y-auto pr-1'}`}
+          >
             {filteredCentros.map((item) => {
-              const vId = CENTER_VIDEO_MAP[item.name];
-              const video = vId ? DRIVE_VIDEOS.find((v) => v.id === vId) : undefined;
+              const video = item.videoId
+                ? ALL_DRIVE_VIDEOS.find((v) => v.id === item.videoId)
+                : undefined;
               return (
                 <div
                   key={item.name}
@@ -232,26 +254,38 @@ export function AnalyticsBody({ compact = false, onOpenVideoTheater }: Analytics
                       </span>
                     </div>
                     <p className="truncate pl-4.5 text-[10px] text-slate-500">
-                      {item.pillar} · {item.creseDimension}
+                      {item.pillar} · {item.leaderOrDetail}
                     </p>
                   </div>
-                  {video ? (
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onOpenVideoTheater(video);
-                      }}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#C85A32] px-2 py-1 text-[10px] font-bold text-white transition hover:bg-[#A6421E]"
-                    >
-                      <Play className="h-2.5 w-2.5 fill-white" />
-                      Video
-                    </button>
-                  ) : (
-                    <span className="shrink-0 rounded-md bg-slate-200/75 px-1.5 py-0.5 text-[9px] font-semibold text-slate-600">
-                      {item.stage.replace(' (Base)', '').replace(' (Innovación)', '')}
-                    </span>
-                  )}
+                  <div className="flex shrink-0 items-center gap-1">
+                    {video && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onOpenVideoTheater(video);
+                        }}
+                        className="inline-flex items-center gap-1 rounded-lg bg-[#C85A32] px-2 py-1 text-[10px] font-bold text-white transition hover:bg-[#A6421E]"
+                        title="Reproducir video"
+                      >
+                        <Play className="h-2.5 w-2.5 fill-white" />
+                      </button>
+                    )}
+                    {item.slideJump && onJumpToSlide && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onJumpToSlide(item.slideJump!);
+                        }}
+                        className="inline-flex items-center gap-0.5 rounded-lg border border-[#1D3557]/20 bg-white px-2 py-1 text-[10px] font-bold text-[#1D3557] transition hover:bg-[#1D3557] hover:text-white"
+                        title={`Ir a diapositiva ${item.slideJump}`}
+                      >
+                        #{item.slideJump}
+                        <ArrowUpRight className="h-2.5 w-2.5" />
+                      </button>
+                    )}
+                  </div>
                 </div>
               );
             })}
@@ -268,6 +302,7 @@ interface SummitAnalyticsIslandProps {
   isPanorama: boolean;
   onFocusNode: (id: string) => void;
   onOpenVideoTheater: (video: DriveVideo) => void;
+  onJumpToSlide: (slideNumber: number) => void;
 }
 
 export function SummitAnalyticsIsland({
@@ -276,6 +311,7 @@ export function SummitAnalyticsIsland({
   isPanorama,
   onFocusNode,
   onOpenVideoTheater,
+  onJumpToSlide,
 }: SummitAnalyticsIslandProps) {
   return (
     <div
@@ -293,7 +329,7 @@ export function SummitAnalyticsIsland({
       <div className="mb-2.5 flex items-center justify-between px-3">
         <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300/35 bg-[#061511]/90 px-4 py-1 text-xs font-bold text-emerald-200">
           <BarChart3 className="h-3.5 w-3.5 text-emerald-300" />
-          <span>{node.label} · Balance Directivo Parte 1</span>
+          <span>{node.label} · Balance Directivo 2024–2026</span>
         </div>
         {!isFocused && (
           <span className="rounded-full bg-emerald-400/20 px-3 py-1 text-[11px] font-bold text-emerald-200">
@@ -313,10 +349,10 @@ export function SummitAnalyticsIsland({
           <div className="flex h-full flex-col justify-between bg-gradient-to-br from-[#0D3529] via-[#142D46] to-[#0A201A] p-10 text-white">
             <div className="flex items-center justify-between">
               <span className="rounded-3xl bg-emerald-400 px-6 py-3 text-4xl font-extrabold text-[#062018]">
-                17 · MIRADOR
+                31 · MIRADOR
               </span>
               <span className="rounded-full border border-white/20 bg-white/10 px-5 py-2 text-2xl font-bold text-amber-300">
-                Resultados y Análisis
+                Balance 2024–2026
               </span>
             </div>
             <div>
@@ -324,17 +360,20 @@ export function SummitAnalyticsIsland({
                 Balance Ejecutivo PTAFI 3.0 & CRESE
               </h3>
               <p className="mt-3 text-2xl text-emerald-200">
-                374 estudiantes · 70% Emberá Chamí · 7 sedes · 10 centros de interés · 4 gestiones clave
+                46 diapositivas · 14 centros 2026 · 14 videos Drive · 7 sedes + Asent. Brasil
               </p>
             </div>
             <div className="flex items-center justify-between border-t border-white/15 pt-4 text-xl font-bold text-emerald-300">
-              <span>Arquitectura modular lista para Parte 2</span>
-              <span>Clic para abrir gráficos interactivos →</span>
+              <span>Análisis de gestión, resiliencia y metas 2027</span>
+              <span>Clic para abrir tablero →</span>
             </div>
           </div>
         ) : (
           <div className="h-full p-5">
-            <AnalyticsBody onOpenVideoTheater={onOpenVideoTheater} />
+            <AnalyticsBody
+              onOpenVideoTheater={onOpenVideoTheater}
+              onJumpToSlide={onJumpToSlide}
+            />
           </div>
         )}
       </div>

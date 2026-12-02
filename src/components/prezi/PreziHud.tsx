@@ -12,14 +12,17 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import { INSTITUTION_INFO } from '../../data/presentationPart1';
+import { ALL_SLIDES, HUB_GROUPS } from '../../data/presentationPart2';
 import { SPATIAL_STOPS, SpatialNodeConfig } from '../../data/spatialLayout';
 
 interface PreziHudProps {
   activeStopId: string | null;
+  activeHubTabIdx: number;
   scale: number;
   isCompactMode: boolean;
   isFullscreen: boolean;
   onSelectStop: (id: string) => void;
+  onJumpToSlide: (slideNumber: number) => void;
   onOpenPanorama: () => void;
   onPrevStop: () => void;
   onNextStop: () => void;
@@ -27,12 +30,24 @@ interface PreziHudProps {
   onToggleFullscreen: () => void;
 }
 
+const CHAPTER_SHORTCUTS = [
+  { label: 'I · 2024', stopId: 'diapositiva-1' },
+  { label: 'II · CRESE', stopId: 'diapositiva-5' },
+  { label: 'III · Videos 25', stopId: 'diapositiva-12' },
+  { label: 'IV · Centros 26', stopId: 'estacion-consolidacion-2026' },
+  { label: 'V · Impacto 26', stopId: 'diapositiva-36' },
+  { label: 'VI · Territorio', stopId: 'diapositiva-43' },
+  { label: 'Mirador', stopId: 'mirador-analisis' },
+];
+
 export function PreziHud({
   activeStopId,
+  activeHubTabIdx,
   scale,
   isCompactMode,
   isFullscreen,
   onSelectStop,
+  onJumpToSlide,
   onOpenPanorama,
   onPrevStop,
   onNextStop,
@@ -40,12 +55,26 @@ export function PreziHud({
   onToggleFullscreen,
 }: PreziHudProps) {
   const [showDrawer, setShowDrawer] = useState(false);
+  const [drawerMode, setDrawerMode] = useState<'stops' | 'slides'>('stops');
 
   const currentIdx = activeStopId
     ? SPATIAL_STOPS.findIndex((s) => s.id === activeStopId)
     : -1;
   const currentStop: SpatialNodeConfig | undefined =
     currentIdx >= 0 ? SPATIAL_STOPS[currentIdx] : undefined;
+  const currentHub =
+    currentStop?.kind === 'hub' && currentStop.hubGroupId
+      ? HUB_GROUPS[currentStop.hubGroupId]
+      : undefined;
+  const safeHubTabIdx = currentHub
+    ? Math.max(0, Math.min(currentHub.tabs.length - 1, activeHubTabIdx))
+    : 0;
+  const currentHubTab = currentHub ? currentHub.tabs[safeHubTabIdx] : undefined;
+  const activeSlideNumbers = currentHubTab
+    ? currentHubTab.slideNumbers
+    : currentStop?.slideNumber
+      ? [currentStop.slideNumber]
+      : [];
 
   const canFullscreen =
     typeof document !== 'undefined' && Boolean(document.documentElement.requestFullscreen);
@@ -66,13 +95,15 @@ export function PreziHud({
                 {INSTITUTION_INFO.narrativeTitle}
               </span>
               <span className="hidden rounded-full bg-emerald-400/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300 sm:inline-flex">
-                Parte 1
+                2024–2026
               </span>
             </div>
             <p className="truncate text-[10px] text-white/70 sm:text-[11px]">
               {currentStop
-                ? `${currentStop.label} · ${currentStop.shortTitle}`
-                : 'Vista Panorama · 17 paradas'}
+                ? currentHub && currentHubTab
+                  ? `${currentStop.label} · ${currentHubTab.tabLabel} (${safeHubTabIdx + 1}/${currentHub.tabs.length})`
+                  : `${currentStop.label} · ${currentStop.shortTitle}`
+                : `Vista Panorama · ${SPATIAL_STOPS.length} paradas (46 diapositivas)`}
             </p>
           </div>
         </div>
@@ -111,10 +142,10 @@ export function PreziHud({
             type="button"
             onClick={() => setShowDrawer((v) => !v)}
             className="inline-flex items-center gap-1.5 rounded-2xl border border-white/15 bg-[#071915]/95 px-2.5 py-2 text-xs font-bold text-white shadow-lg transition hover:bg-white/15 sm:px-3.5"
-            aria-label="Abrir ruta de 17 paradas"
+            aria-label="Abrir índice completo"
           >
             <Grid className="h-4 w-4" />
-            <span className="hidden sm:inline">Ruta (17)</span>
+            <span className="hidden sm:inline">Índice (46)</span>
           </button>
 
           {canFullscreen && (
@@ -131,7 +162,7 @@ export function PreziHud({
         </div>
       </header>
 
-      {/* ROUTE DRAWER OVERLAY */}
+      {/* ROUTE & SLIDES DRAWER OVERLAY */}
       {showDrawer && (
         <div
           className="fixed inset-0 z-40 flex items-center justify-center bg-black/70 p-3 backdrop-blur-sm sm:p-4"
@@ -139,60 +170,125 @@ export function PreziHud({
         >
           <div
             data-allow-scroll
-            className="max-h-[85dvh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-white/15 bg-[#0A221C] p-5 text-white shadow-2xl sm:p-6"
+            className="flex max-h-[86dvh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#0A221C] p-5 text-white shadow-2xl sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
               <div>
                 <h2 className="font-serif-display text-xl font-bold text-white sm:text-2xl">
-                  Mapa de Ruta — La Fábrica de Sueños
+                  Navegador de Ruta y Diapositivas (2024–2026)
                 </h2>
                 <p className="text-xs text-emerald-200/80">
-                  Toca cualquier parada para volar directamente hacia ella
+                  Elige cualquier parada del mapa Prezi o salta directo a una diapositiva del 1 al 46
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setShowDrawer(false)}
-                className="rounded-xl bg-white/10 p-2 text-white hover:bg-white/20"
-                aria-label="Cerrar ruta"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
 
-            <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-              {SPATIAL_STOPS.map((stop) => {
-                const active = stop.id === activeStopId;
-                return (
+              <div className="flex items-center gap-2">
+                <div className="flex rounded-xl border border-white/15 bg-black/30 p-1 text-xs font-bold">
                   <button
-                    key={stop.id}
                     type="button"
-                    onClick={() => {
-                      onSelectStop(stop.id);
-                      setShowDrawer(false);
-                    }}
-                    className={`flex items-center gap-3 rounded-2xl border p-3 text-left transition ${
-                      active
-                        ? 'border-emerald-400 bg-emerald-500/20'
-                        : 'border-white/10 bg-white/5 hover:border-white/30 hover:bg-white/10'
+                    onClick={() => setDrawerMode('stops')}
+                    className={`rounded-lg px-3 py-1.5 transition ${
+                      drawerMode === 'stops'
+                        ? 'bg-emerald-400 text-[#062018]'
+                        : 'text-white/75 hover:text-white'
                     }`}
                   >
-                    <span
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold text-[#061713]"
-                      style={{ backgroundColor: stop.accentHex }}
-                    >
-                      {stop.order}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate text-[11px] font-bold uppercase text-white/60">
-                        {stop.label}
-                      </p>
-                      <p className="truncate text-sm font-bold text-white">{stop.shortTitle}</p>
-                    </div>
+                    Paradas ({SPATIAL_STOPS.length})
                   </button>
-                );
-              })}
+                  <button
+                    type="button"
+                    onClick={() => setDrawerMode('slides')}
+                    className={`rounded-lg px-3 py-1.5 transition ${
+                      drawerMode === 'slides'
+                        ? 'bg-emerald-400 text-[#062018]'
+                        : 'text-white/75 hover:text-white'
+                    }`}
+                  >
+                    Diapositivas (46)
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setShowDrawer(false)}
+                  className="rounded-xl bg-white/10 p-2 text-white hover:bg-white/20"
+                  aria-label="Cerrar navegador"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="mt-4 flex-1 overflow-y-auto pr-1">
+              {drawerMode === 'stops' ? (
+                <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                  {SPATIAL_STOPS.map((stop) => {
+                    const active = stop.id === activeStopId;
+                    return (
+                      <button
+                        key={stop.id}
+                        type="button"
+                        onClick={() => {
+                          onSelectStop(stop.id);
+                          setShowDrawer(false);
+                        }}
+                        className={`flex items-center gap-3 rounded-2xl border p-3 text-left transition ${
+                          active
+                            ? 'border-emerald-400 bg-emerald-500/20'
+                            : 'border-white/10 bg-white/5 hover:border-white/30 hover:bg-white/10'
+                        }`}
+                      >
+                        <span
+                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold text-[#061713]"
+                          style={{ backgroundColor: stop.accentHex }}
+                        >
+                          {stop.order}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate text-[11px] font-bold uppercase text-white/60">
+                            {stop.label}
+                          </p>
+                          <p className="truncate text-sm font-bold text-white">{stop.shortTitle}</p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                  {ALL_SLIDES.map((s) => {
+                    const isActiveSlide = activeSlideNumbers.includes(s.slideNumber);
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => {
+                          onJumpToSlide(s.slideNumber);
+                          setShowDrawer(false);
+                        }}
+                        className={`flex items-start gap-2.5 rounded-2xl border p-3 text-left transition ${
+                          isActiveSlide
+                            ? 'border-emerald-400 bg-emerald-500/20'
+                            : 'border-white/10 bg-white/5 hover:border-emerald-300/60 hover:bg-white/10'
+                        }`}
+                      >
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-400/20 text-xs font-extrabold text-emerald-300">
+                          {s.slideNumber}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate text-[10px] font-bold uppercase text-amber-300">
+                            {s.yearTag}
+                          </p>
+                          <p className="line-clamp-2 text-xs font-bold leading-snug text-white">
+                            {s.title}
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -210,31 +306,39 @@ export function PreziHud({
             <span>Anterior</span>
           </button>
 
-          {/* Interactive Waypoint Dots (Desktop) */}
+          {/* Desktop 6-Chapter Quick Pills */}
           <div className="hidden items-center gap-1 lg:flex">
-            {SPATIAL_STOPS.map((stop) => {
-              const isCurrent = stop.id === activeStopId;
+            {CHAPTER_SHORTCUTS.map((chap) => {
+              const targetStop = SPATIAL_STOPS.find((s) => s.id === chap.stopId);
+              const isInRange = currentStop?.id === chap.stopId;
               return (
                 <button
-                  key={stop.id}
+                  key={chap.stopId}
                   type="button"
-                  onClick={() => onSelectStop(stop.id)}
-                  title={`${stop.label}: ${stop.shortTitle}`}
-                  className={`flex h-6 items-center justify-center rounded-full px-1.5 text-[10px] font-extrabold transition ${
-                    isCurrent
+                  onClick={() => onSelectStop(chap.stopId)}
+                  title={targetStop?.shortTitle}
+                  className={`rounded-xl px-2.5 py-1 text-[11px] font-bold transition ${
+                    isInRange
                       ? 'bg-emerald-400 text-[#062018] shadow'
-                      : 'text-white/65 hover:bg-white/10 hover:text-white'
+                      : 'text-white/70 hover:bg-white/10 hover:text-white'
                   }`}
                 >
-                  {stop.order}
+                  {chap.label}
                 </button>
               );
             })}
           </div>
 
-          <span className="min-w-[68px] text-center text-xs font-bold text-emerald-300 lg:hidden">
-            {currentIdx >= 0 ? `${currentIdx + 1} / ${SPATIAL_STOPS.length}` : 'Panorama'}
-          </span>
+          <div className="flex min-w-[74px] flex-col items-center justify-center text-center leading-tight">
+            <span className="text-xs font-bold text-emerald-300">
+              {currentIdx >= 0 ? `${currentIdx + 1} / ${SPATIAL_STOPS.length}` : 'Panorama'}
+            </span>
+            {currentHub && (
+              <span className="text-[10px] font-semibold text-amber-300">
+                Subvista {safeHubTabIdx + 1}/{currentHub.tabs.length}
+              </span>
+            )}
+          </div>
 
           <button
             type="button"
@@ -245,7 +349,7 @@ export function PreziHud({
             <ChevronRight className="h-4 w-4" />
           </button>
 
-          {/* Zoom Controls: always on desktop, and on mobile when exploring Panorama */}
+          {/* Zoom Controls */}
           {(!isCompactMode || activeStopId === null) && (
             <>
               <div className="h-5 w-px bg-white/15" />

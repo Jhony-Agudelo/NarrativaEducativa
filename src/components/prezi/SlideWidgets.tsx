@@ -3,11 +3,14 @@ import {
   CheckCircle2,
   Expand,
   ExternalLink,
+  GraduationCap,
   MapPin,
   Play,
+  UserCheck,
 } from 'lucide-react';
 import { SEDES_COVERAGE_BREAKDOWN, SEDES_NAMED_LIST } from '../../data/analyticsPart1';
 import {
+  CenterMeta2026,
   DriveVideo,
   ImageEntranceStyle,
   PresentationSlide,
@@ -58,7 +61,72 @@ const IMAGE_ANIM_CYCLE: ImageEntranceStyle[][] = [
   ['glide-right'],
   ['fade-rise', 'spring-pop'],
   ['spring-pop'],
+  // Part 2 (17-46)
+  ['zoom-reveal'],
+  ['fade-rise'],
+  ['spring-pop', 'glide-right'],
+  ['glide-left'],
+  ['flip-card'],
+  ['fade-rise'],
+  ['spring-pop'],
+  ['glide-left'],
+  ['glide-right'],
+  ['spring-pop', 'fade-rise'],
+  ['flip-card', 'glide-right'],
+  ['zoom-reveal'],
+  ['spring-pop'],
+  ['glide-left', 'spring-pop', 'glide-right'],
+  ['fade-rise', 'flip-card'],
+  ['glide-right'],
+  ['zoom-reveal'],
+  ['flip-card', 'fade-rise'],
+  ['spring-pop', 'glide-left'],
+  ['zoom-reveal'],
+  ['fade-rise'],
+  ['spring-pop'],
+  ['glide-left', 'spring-pop', 'glide-right'],
+  ['fade-rise'],
+  ['flip-card'],
+  ['glide-right'],
+  ['zoom-reveal'],
+  ['spring-pop', 'fade-rise'],
+  ['flip-card'],
+  ['fade-rise'],
 ];
+
+export function CenterMetaBanner({ meta }: { meta: CenterMeta2026 }) {
+  return (
+    <div className="mt-2.5 grid grid-cols-1 gap-1.5 rounded-2xl border border-[#E2DBD0] bg-white p-2.5 text-[11px] sm:grid-cols-3">
+      <div className="flex items-center gap-1.5 rounded-xl bg-[#FAF8F4] px-2.5 py-1.5">
+        <UserCheck className="h-3.5 w-3.5 shrink-0 text-[#0F6B4B]" />
+        <div className="min-w-0">
+          <span className="block text-[9px] font-bold uppercase text-slate-400">Líder</span>
+          <span className="block truncate font-bold text-[#1D3557]" title={meta.leader}>
+            {meta.leader}
+          </span>
+        </div>
+      </div>
+      <div className="flex items-center gap-1.5 rounded-xl bg-[#FAF8F4] px-2.5 py-1.5">
+        <MapPin className="h-3.5 w-3.5 shrink-0 text-[#C85A32]" />
+        <div className="min-w-0">
+          <span className="block text-[9px] font-bold uppercase text-slate-400">Sede / Cobertura</span>
+          <span className="block truncate font-bold text-[#1D3557]" title={meta.sede}>
+            {meta.sede}
+          </span>
+        </div>
+      </div>
+      <div className="flex items-center gap-1.5 rounded-xl bg-[#FAF8F4] px-2.5 py-1.5">
+        <GraduationCap className="h-3.5 w-3.5 shrink-0 text-[#1D3557]" />
+        <div className="min-w-0">
+          <span className="block text-[9px] font-bold uppercase text-slate-400">Grados · Eje</span>
+          <span className="block truncate font-bold text-[#1D3557]" title={`${meta.grades} · ${meta.axis}`}>
+            {meta.grades}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function getImageAnimClass(
   slideNumber: number,

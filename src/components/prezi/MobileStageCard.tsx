@@ -1,17 +1,22 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import {
   ArrowRight,
   Award,
   BarChart3,
+  ChevronLeft,
+  ChevronRight,
   Expand,
   Film,
+  Layers,
   Sparkles,
   Users,
 } from 'lucide-react';
-import { INSTITUTION_INFO, SLIDES_PART_1 } from '../../data/presentationPart1';
+import { INSTITUTION_INFO } from '../../data/presentationPart1';
+import { ALL_SLIDES, HUB_GROUPS } from '../../data/presentationPart2';
 import { SPATIAL_STOPS } from '../../data/spatialLayout';
 import { DriveVideo, SlideImage } from '../../types/presentation';
 import {
+  CenterMetaBanner,
   CentrosBaseWidget,
   CresePillarsWidget,
   CultureSplitWidget,
@@ -24,36 +29,53 @@ import { AnalyticsBody } from './SummitAnalyticsIsland';
 
 interface MobileStageCardProps {
   activeStopId: string;
+  activeHubTabIdx: number;
+  onSelectHubTab: (stopId: string, tabIdx: number) => void;
   onNextNode: () => void;
   onPrevNode: () => void;
   onOpenPanorama: () => void;
   onInspectImages: (images: SlideImage[], index: number, slideTitle: string) => void;
   onOpenVideoTheater: (video: DriveVideo) => void;
+  onJumpToSlide: (slideNumber: number) => void;
 }
 
 export function MobileStageCard({
   activeStopId,
+  activeHubTabIdx,
+  onSelectHubTab,
   onNextNode,
   onPrevNode,
   onOpenPanorama,
   onInspectImages,
   onOpenVideoTheater,
+  onJumpToSlide,
 }: MobileStageCardProps) {
   const stop = SPATIAL_STOPS.find((s) => s.id === activeStopId);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const cardScrollRef = useRef<HTMLDivElement>(null);
+
+  const hub = stop?.hubGroupId ? HUB_GROUPS[stop.hubGroupId] : undefined;
+  const safeHubTabIdx = hub
+    ? Math.max(0, Math.min(hub.tabs.length - 1, activeHubTabIdx))
+    : 0;
+
+  useEffect(() => {
+    if (cardScrollRef.current) {
+      cardScrollRef.current.scrollTop = 0;
+    }
+  }, [activeStopId, safeHubTabIdx]);
 
   if (!stop) return null;
 
   const slide =
     stop.kind === 'slide'
-      ? SLIDES_PART_1.find((s) => s.slideNumber === stop.slideNumber)
+      ? ALL_SLIDES.find((s) => s.slideNumber === stop.slideNumber)
       : undefined;
 
   const isCover = slide?.slideNumber === 1;
   const isMilestone = slide?.slideNumber === 11;
   const isVideoSlide = Boolean(slide?.videos && slide.videos.length > 0);
 
-  // Horizontal touch swipe to navigate slides on mobile
   const handleTouchStart = (e: React.TouchEvent) => {
     if (e.touches.length !== 1) return;
     const target = e.target as HTMLElement;
@@ -72,6 +94,22 @@ export function MobileStageCard({
     }
   };
 
+  // Hub tab active slides
+  const activeHubTab = hub ? (hub.tabs[safeHubTabIdx] ?? hub.tabs[0]) : undefined;
+  const hubSlides = activeHubTab
+    ? activeHubTab.slideNumbers
+        .map((n) => ALL_SLIDES.find((s) => s.slideNumber === n))
+        .filter((s): s is NonNullable<typeof s> => Boolean(s))
+    : [];
+  const hubPrimary = hubSlides[0];
+  const hubGallerySlide = hubPrimary
+    ? {
+        ...hubPrimary,
+        title: hubSlides.map((s) => s.title).join(' / '),
+        images: hubSlides.flatMap((s) => s.images),
+      }
+    : null;
+
   return (
     <div
       className="fixed inset-x-0 bottom-[66px] top-[62px] z-20 flex items-center justify-center bg-[#051410]/55 px-3 py-2"
@@ -79,6 +117,7 @@ export function MobileStageCard({
       onTouchEnd={handleTouchEnd}
     >
       <div
+        ref={cardScrollRef}
         key={stop.id}
         data-allow-scroll
         className={`card-fade-in relative max-h-full w-full max-w-2xl overflow-y-auto overscroll-contain rounded-3xl border shadow-2xl touch-pan-y ${
@@ -87,7 +126,7 @@ export function MobileStageCard({
             : 'border-white/60 bg-[#FAF7F0] text-[#1A202C]'
         }`}
       >
-        {/* Mirador de Resultados (Stop 17) */}
+        {/* Mirador de Resultados (Stop 31) */}
         {stop.kind === 'analytics' && (
           <div className="p-4 sm:p-6">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -95,12 +134,119 @@ export function MobileStageCard({
                 <BarChart3 className="h-3.5 w-3.5 text-emerald-300" />
                 {stop.label}
               </span>
-              <span className="text-xs font-bold text-[#0F6B4B]">Balance Directivo</span>
+              <span className="text-xs font-bold text-[#0F6B4B]">Balance 2024–2026</span>
             </div>
             <h2 className="mb-4 font-serif-display text-xl font-bold text-[#1D3557] sm:text-2xl">
               Resultados y Análisis PTAFI 3.0 & CRESE
             </h2>
-            <AnalyticsBody compact onOpenVideoTheater={onOpenVideoTheater} />
+            <AnalyticsBody
+              compact
+              onOpenVideoTheater={onOpenVideoTheater}
+              onJumpToSlide={onJumpToSlide}
+            />
+          </div>
+        )}
+
+        {/* Hub Stations (Centros 2026, Consolidación 17-18, Red Apoyo 40-42) */}
+        {stop.kind === 'hub' && hub && hubPrimary && hubGallerySlide && (
+          <div className="flex flex-col gap-3.5 p-4 sm:p-6">
+            <div className="border-b border-[#E6DFD3] pb-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0F6B4B]">
+                  <Layers className="h-3.5 w-3.5" />
+                  {hub.badge}
+                </span>
+                <div className="inline-flex items-center gap-1 rounded-full border border-[#E2DBD0] bg-white px-1.5 py-0.5 text-[11px] font-bold text-slate-600">
+                  <button
+                    type="button"
+                    disabled={safeHubTabIdx <= 0}
+                    onClick={() => onSelectHubTab(stop.id, safeHubTabIdx - 1)}
+                    className="rounded-full p-0.5 transition hover:bg-slate-100 disabled:opacity-35"
+                    aria-label="Subdiapositiva anterior"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                  </button>
+                  <span className="px-1">
+                    {safeHubTabIdx + 1} / {hub.tabs.length}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={safeHubTabIdx >= hub.tabs.length - 1}
+                    onClick={() => onSelectHubTab(stop.id, safeHubTabIdx + 1)}
+                    className="rounded-full p-0.5 transition hover:bg-slate-100 disabled:opacity-35"
+                    aria-label="Siguiente subdiapositiva"
+                  >
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+              <h2 className="mt-1 font-serif-display text-lg font-bold text-[#1D3557] sm:text-xl">
+                {hub.title}
+              </h2>
+
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                {hub.tabs.map((tab, idx) => (
+                  <button
+                    key={tab.tabId}
+                    type="button"
+                    onClick={() => onSelectHubTab(stop.id, idx)}
+                    className={`rounded-xl px-2.5 py-1.5 text-[11px] font-bold transition ${
+                      idx === safeHubTabIdx
+                        ? 'bg-[#1D3557] text-white shadow'
+                        : 'border border-[#E2DBD0] bg-white text-slate-700'
+                    }`}
+                  >
+                    {tab.tabLabel}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div key={activeHubTab?.tabId} className="card-fade-in flex flex-col gap-3.5">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full bg-[#1D3557] px-2.5 py-0.5 text-xs font-bold text-white">
+                    {hubSlides.length > 1
+                      ? `Diapositivas ${hubSlides.map((s) => s.slideNumber).join(' y ')}`
+                      : `Diapositiva ${hubPrimary.slideNumber}`}
+                  </span>
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#C85A32]">
+                    {hubPrimary.hook}
+                  </span>
+                </div>
+
+                {hubPrimary.question && (
+                  <p className="mt-2 text-xs font-bold uppercase tracking-wide text-[#0F6B4B]">
+                    {hubPrimary.question}
+                  </p>
+                )}
+
+                <h3 className="mt-1 font-serif-display text-xl font-bold leading-snug text-[#1D3557]">
+                  {hubPrimary.title}
+                </h3>
+
+                {hubPrimary.centerMeta && <CenterMetaBanner meta={hubPrimary.centerMeta} />}
+
+                <div className="mt-2.5 space-y-2 text-sm leading-relaxed text-slate-700">
+                  {hubSlides.map((s) =>
+                    s.paragraphs.map((p, pIdx) => <p key={`${s.id}-${pIdx}`}>{p}</p>)
+                  )}
+                </div>
+              </div>
+
+              <SlideImagesGallery
+                key={activeHubTab?.tabId}
+                slide={hubGallerySlide}
+                isActive
+                compact
+                onInspectImages={onInspectImages}
+              />
+
+              <div className="border-t border-[#E6DFD3] pt-3 text-xs text-slate-600">
+                <strong className="text-[#1D3557]">Clave: </strong>
+                {hubSlides[hubSlides.length - 1].executiveNote}
+              </div>
+            </div>
           </div>
         )}
 
@@ -169,8 +315,8 @@ export function MobileStageCard({
                 <p className="text-[10px] text-white/80">Estudiantes</p>
               </div>
               <div className="rounded-xl border border-white/15 bg-white/10 p-2">
-                <p className="text-base font-extrabold text-amber-300">7 Sedes</p>
-                <p className="text-[10px] text-white/80">Rurales</p>
+                <p className="text-base font-extrabold text-amber-300">46 Diap.</p>
+                <p className="text-[10px] text-white/80">14 Videos Drive</p>
               </div>
               <div className="rounded-xl border border-white/15 bg-white/10 p-2">
                 <p className="text-base font-extrabold text-sky-300">32</p>
@@ -231,20 +377,48 @@ export function MobileStageCard({
           </div>
         )}
 
-        {/* Slides 12 & 13: Videos Drive */}
+        {/* Video Slides (12, 13, 37, 38, 46) */}
         {slide && isVideoSlide && slide.videos && (
           <div className="p-4 sm:p-6">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#C85A32]">
-              <Film className="h-3.5 w-3.5" />
-              Diapositiva {slide.slideNumber} · {slide.videos.length} Videos Drive
-            </span>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#C85A32]">
+                <Film className="h-3.5 w-3.5" />
+                Diapositiva {slide.slideNumber} · {slide.videos.length}{' '}
+                {slide.videos.length === 1 ? 'Video Drive' : 'Videos Drive'}
+              </span>
+
+              {slide.images.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    onInspectImages(
+                      slide.images,
+                      0,
+                      `Diapositiva ${slide.slideNumber} — ${slide.title}`
+                    )
+                  }
+                  className="inline-flex items-center gap-1 rounded-xl border border-[#DFD7C8] bg-white px-2.5 py-1 text-[11px] font-bold text-[#1D3557]"
+                >
+                  <Expand className="h-3 w-3 text-[#0F6B4B]" />
+                  Ver Collage
+                </button>
+              )}
+            </div>
+
+            {slide.question && (
+              <p className="mt-2 text-xs font-bold uppercase tracking-wide text-[#0F6B4B]">
+                {slide.question}
+              </p>
+            )}
             <h2 className="mt-1 font-serif-display text-xl font-bold leading-snug text-[#1D3557]">
               {slide.title}
             </h2>
-            {slide.paragraphs[0] && (
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                {slide.paragraphs[0]}
-              </p>
+            {slide.paragraphs.length > 0 && (
+              <div className="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-600">
+                {slide.paragraphs.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+              </div>
             )}
             <DriveCinemaWidget
               videos={slide.videos}
@@ -281,6 +455,8 @@ export function MobileStageCard({
                 {slide.title}
               </h2>
 
+              {slide.centerMeta && <CenterMetaBanner meta={slide.centerMeta} />}
+
               <div className="mt-2.5 space-y-2 text-sm leading-relaxed text-slate-700">
                 {slide.paragraphs.map((p, idx) => (
                   <p key={idx}>{p}</p>
@@ -305,16 +481,23 @@ export function MobileStageCard({
               onInspectImages={onInspectImages}
             />
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E6DFD3] pt-3 text-xs text-slate-600">
+            <div className="flex flex-col gap-2 border-t border-[#E6DFD3] pt-3 text-xs text-slate-600">
               <span>
                 <strong className="text-[#1D3557]">Clave: </strong>
                 {slide.executiveNote}
               </span>
-              {slide.metrics && slide.metrics[0] && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#0F6B4B]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#0F6B4B]">
-                  <Users className="h-3 w-3" />
-                  {slide.metrics[0].value} {slide.metrics[0].label}
-                </span>
+              {slide.metrics && slide.metrics.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {slide.metrics.map((metric) => (
+                    <span
+                      key={metric.label}
+                      className="inline-flex items-center gap-1 rounded-full bg-[#0F6B4B]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#0F6B4B]"
+                    >
+                      <Users className="h-3 w-3" />
+                      {metric.value} {metric.label}
+                    </span>
+                  ))}
+                </div>
               )}
             </div>
           </div>

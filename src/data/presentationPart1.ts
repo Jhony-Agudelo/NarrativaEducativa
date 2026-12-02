@@ -1,66 +1,19 @@
-import { DriveVideo, PresentationSlide, TimelineStage } from '../types/presentation';
+import { DriveVideo, PresentationSlide } from '../types/presentation';
 
 export const INSTITUTION_INFO = {
   name: 'Institución Educativa El Águila',
   location: 'Vereda El Águila, Municipio de Belalcázar – Caldas',
   principal: 'Jesús Andrés Castaño Mejía',
+  tutor: 'Luis Carlos Palacios Palacios',
   program: 'PTAFI 3.0 · Estrategia CRESE',
   narrativeTitle: 'La Fábrica de Sueños',
   narrativeSubtitle: 'Un viaje en la nueva aventura educativa por la Institución Educativa El Águila',
-  partLabel: 'Parte 1 · Diapositivas 1 a 16',
+  partLabel: 'Edición Completa 2024–2026 · 46 Diapositivas',
   motto: 'Unión · Ciencia · Cultura',
   legalBasis: 'Circular 49 de 2023 · MEN',
 };
 
-export const TIMELINE_STAGES: TimelineStage[] = [
-  {
-    id: 'identidad',
-    order: '01',
-    period: 'Contexto · 2024',
-    title: 'Identidad, Territorio y Multiculturalidad',
-    subtitle: '7 sedes rurales, 374 estudiantes, 32 docentes y convivencia Emberá Chamí – campesina.',
-    color: 'emerald',
-    slideRange: 'Diapositivas 1–4',
-  },
-  {
-    id: 'fundamentos',
-    order: '02',
-    period: 'Marco Pedagógico',
-    title: 'Propósito PTAFI 3.0 y Estrategia CRESE',
-    subtitle: 'Transformación curricular, escenarios alternativos de aprendizaje e intereses estudiantiles.',
-    color: 'navy',
-    slideRange: 'Diapositivas 5–6 y 9',
-  },
-  {
-    id: 'centros-2024-2025',
-    order: '03',
-    period: '2024 → 2025',
-    title: 'Evolución de los Centros de Interés',
-    subtitle: 'De 6 centros iniciales en 2024 a su consolidación institucional en todas las sedes en 2025.',
-    color: 'amber',
-    slideRange: 'Diapositivas 7–8 y 10–11',
-  },
-  {
-    id: 'evidencias-video',
-    order: '04',
-    period: 'Logros 2024–2025',
-    title: 'Evidencias Audiovisuales en Territorio',
-    subtitle: '7 producciones en video que documentan la voz, el arte, el juego, el agua y la historia.',
-    color: 'terracotta',
-    slideRange: 'Diapositivas 12–13',
-  },
-  {
-    id: 'acompanamiento-gestiones',
-    order: '05',
-    period: '2024–2026',
-    title: 'Metodología, Rodas Pedagógicas y Gestiones',
-    subtitle: 'Aprender haciendo, alianza escuela–familia, convocatorias ganadas y proyección.',
-    color: 'emerald',
-    slideRange: 'Diapositivas 14–16',
-  },
-];
-
-const driveVideo = (
+export const makeDriveVideo = (
   id: string,
   title: string,
   subtitle: string,
@@ -78,8 +31,8 @@ const driveVideo = (
   slideOrigin,
 });
 
-export const DRIVE_VIDEOS: DriveVideo[] = [
-  driveVideo(
+export const DRIVE_VIDEOS_PART_1: DriveVideo[] = [
+  makeDriveVideo(
     'juego-es-nuestro',
     'Centro de Interés: El Juego es Nuestro',
     'Recreación, actividad física, trabajo en equipo y uso significativo del tiempo escolar.',
@@ -87,7 +40,7 @@ export const DRIVE_VIDEOS: DriveVideo[] = [
     '1evU5ocEWMxvJUjrP5DPqt3VGBP8AuU1w',
     12
   ),
-  driveVideo(
+  makeDriveVideo(
     'jardin-de-la-vida',
     'Centro de Interés: El Jardín de la Vida',
     'Conexión con la tierra, huerta escolar, cuidado ambiental y saberes del territorio.',
@@ -95,7 +48,7 @@ export const DRIVE_VIDEOS: DriveVideo[] = [
     '1nPSSBFUgAAO9qccpB5NXbW0rUoOQP_GJ',
     12
   ),
-  driveVideo(
+  makeDriveVideo(
     'voces-brillantes',
     'Centro de Interés: Voces Brillantes',
     'Expresión oral, lectura, liderazgo estudiantil y fortalecimiento socioemocional.',
@@ -103,7 +56,7 @@ export const DRIVE_VIDEOS: DriveVideo[] = [
     '1sWSHpWac3QmEtu8nTubM1Co4IyGhvjCM',
     12
   ),
-  driveVideo(
+  makeDriveVideo(
     'club-del-agua',
     'Centro de Interés: El Club del Agua',
     'Exploración científica de fuentes hídricas, conciencia climática y protección ambiental CRESE.',
@@ -111,7 +64,7 @@ export const DRIVE_VIDEOS: DriveVideo[] = [
     '1CjiCeDwrz-vhHn-x8yP09Ghae3ITupnN',
     12
   ),
-  driveVideo(
+  makeDriveVideo(
     'danza',
     'Centro de Interés de Danza',
     'Identidad cultural, movimiento corporal, tradición Emberá Chamí y expresión artística.',
@@ -119,7 +72,7 @@ export const DRIVE_VIDEOS: DriveVideo[] = [
     '1e3OnstFDI2GW3PnNc8ICxhoRzG30PrtE',
     13
   ),
-  driveVideo(
+  makeDriveVideo(
     'historia',
     'Centro de Interés de Historia',
     'Pensamiento histórico, memoria comunitaria, usos, costumbres y museos escolares.',
@@ -127,7 +80,7 @@ export const DRIVE_VIDEOS: DriveVideo[] = [
     '1CWidKfJfNfZ-uZrColO0hj4y9F22I8Sf',
     13
   ),
-  driveVideo(
+  makeDriveVideo(
     'volando-notas-paz',
     'Centro de Interés: Volando con Notas de Paz',
     'Formación musical, banda estudiantil, convivencia pacífica y reconciliación.',
@@ -136,6 +89,9 @@ export const DRIVE_VIDEOS: DriveVideo[] = [
     13
   ),
 ];
+
+// Alias kept for compatibility
+export const DRIVE_VIDEOS = DRIVE_VIDEOS_PART_1;
 
 export const SLIDES_PART_1: PresentationSlide[] = [
   {
@@ -147,12 +103,12 @@ export const SLIDES_PART_1: PresentationSlide[] = [
     hook: 'Título de la narrativa',
     title: '«La Fábrica de Sueños, un viaje en la nueva aventura educativa por la Institución Educativa El Águila»',
     paragraphs: [
-      'Presentación directiva de experiencias, avances pedagógicos, evidencias audiovisuales y balance de gestión del Programa de Tutoría para el Aprendizaje y la Formación Integral (PTAFI 3.0) y la estrategia CRESE.',
+      'Presentación directiva integral del recorrido pedagógico, centros de interés, evidencias audiovisuales, acompañamiento situado y balance 2024–2026 del programa PTAFI 3.0 y la estrategia CRESE.',
     ],
     metrics: [
       { label: 'Estudiantes', value: '374', detail: 'En 7 sedes educativas' },
       { label: 'Equipo docente', value: '32', detail: 'Directivos, orientador, tutor y docentes' },
-      { label: 'Horizonte', value: '2024–2026', detail: 'Parte 1: 16 diapositivas' },
+      { label: 'Horizonte', value: '2024–2026', detail: '46 diapositivas · 14 videos' },
     ],
     images: [
       {
@@ -180,7 +136,7 @@ export const SLIDES_PART_1: PresentationSlide[] = [
     question: '¿Sabías que la Institución Educativa cuenta con el programa PTAFI 3.0?',
     title: 'Ubicación territorial y liderazgo directivo en Belalcázar, Caldas',
     paragraphs: [
-      'La Institución Educativa El Águila está ubicada en la vereda El Águila del municipio de Belalcázar – Caldas y cuenta con el Programa de Tutoría para el Aprendizaje y la Formación Integral (PTAFI 3.0) desde el año 2024.',
+      'La Institución Educativa El Águila se encuentra ubicada en la vereda El Águila del municipio de Belalcázar – Caldas y cuenta con el Programa de Tutoría para el Aprendizaje y la Formación Integral (PTAFI 3.0) desde el año 2024.',
       'Su directivo docente es Jesús Andrés Castaño Mejía, liderando la articulación institucional entre las sedes rurales y los procesos de formación integral.',
     ],
     metrics: [
@@ -214,7 +170,7 @@ export const SLIDES_PART_1: PresentationSlide[] = [
     title: 'Diálogo intercultural Emberá Chamí y comunidad campesina mestiza',
     paragraphs: [
       'En la Institución Educativa El Águila, el 70% de los estudiantes pertenece a la etnia Emberá Chamí y el 30% restante son campesinos mestizos.',
-      'Entre su planta docente conviven docentes Emberá o dinamizadores y docentes mestizos, a quienes la comunidad indígena denomina afectivamente «cajuma», enriqueciendo los procesos bilingües y culturales.',
+      'Entre su planta docente conviven docentes Emberá o dinamizadores y docentes mestizos, a quienes la comunidad indígena llama «cajuma», enriqueciendo los procesos bilingües y culturales.',
     ],
     metrics: [
       { label: 'Etnia Emberá Chamí', value: '70%', detail: 'Población estudiantil mayoritaria' },
@@ -249,7 +205,7 @@ export const SLIDES_PART_1: PresentationSlide[] = [
       'Cuenta con un total de 374 estudiantes y una planta de 32 docentes, incluidos los directivos docentes, el docente orientador y el docente tutor.',
     ],
     bullets: [
-      'Sede Principal (Preescolar a Bachillerato)',
+      'Sede Principal',
       'Sede Simón Bolívar',
       'Sede La Cascada',
       'Sede La Zainera',
@@ -470,12 +426,12 @@ export const SLIDES_PART_1: PresentationSlide[] = [
     stageId: 'evidencias-video',
     yearTag: 'Evidencias · Bloque 1',
     hook: 'Reproducción integrada en vivo',
-    title: 'Centros de Interés: Juego, Naturaleza, Voz y Protección del Agua',
+    title: 'Centros de Interés 2024–2025: Juego, Naturaleza, Voz y Protección del Agua',
     paragraphs: [
-      'Primer bloque de evidencias en video desde Google Drive. Haz clic en cada tarjeta para reproducir directamente la experiencia dentro de la presentación o abrirla en pantalla independiente.',
+      'Primer bloque de evidencias en video desde Google Drive. Selecciona cada centro para reproducir directamente la experiencia o abrirla en modo cine.',
     ],
     images: [],
-    videos: DRIVE_VIDEOS.slice(0, 4),
+    videos: DRIVE_VIDEOS_PART_1.slice(0, 4),
     executiveNote: 'Cuatro evidencias que muestran convivencia lúdica, huerta escolar, oralidad y cuidado del agua.',
   },
   {
@@ -485,12 +441,12 @@ export const SLIDES_PART_1: PresentationSlide[] = [
     stageId: 'evidencias-video',
     yearTag: 'Evidencias · Bloque 2',
     hook: 'Reproducción integrada en vivo',
-    title: 'Centros de Interés: Danza, Historia y Volando con Notas de Paz',
+    title: 'Centros de Interés 2024–2025: Danza, Historia y Volando con Notas de Paz',
     paragraphs: [
       'Segundo bloque de evidencias audiovisuales enfocadas en la identidad artística, la reconstrucción histórica comunitaria y la cultura de paz a través de la música.',
     ],
     images: [],
-    videos: DRIVE_VIDEOS.slice(4, 7),
+    videos: DRIVE_VIDEOS_PART_1.slice(4, 7),
     executiveNote: 'Tres expresiones donde la identidad cultural y la convivencia pacífica cobran protagonismo.',
   },
   {
@@ -520,7 +476,7 @@ export const SLIDES_PART_1: PresentationSlide[] = [
     slideNumber: 15,
     part: 1,
     stageId: 'acompanamiento-gestiones',
-    yearTag: 'Acompañamiento Situado · 2024–2026',
+    yearTag: 'Acompañamiento Situado · 2024–2025',
     hook: 'Comunidad educativa articulada',
     title: 'Acompañamiento a docentes, rodas pedagógicas y vínculo escuela–familia',
     paragraphs: [
@@ -572,6 +528,6 @@ export const SLIDES_PART_1: PresentationSlide[] = [
         orientation: 'square',
       },
     ],
-    executiveNote: 'Cierre de la Parte 1 con impacto tangible en dotación, innovación tecnológica y logros competitivos.',
+    executiveNote: 'Cierre del ciclo 2024–2025 con impacto tangible en dotación, innovación tecnológica y logros competitivos.',
   },
 ];
