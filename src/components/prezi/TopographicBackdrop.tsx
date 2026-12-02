@@ -40,22 +40,22 @@ export function TopographicBackdrop({ activeStopId }: TopographicBackdropProps) 
 
         {/* Mountain Ridge Contours */}
         <path
-          d="M -100 1040 Q 1100 790 2400 1050 T 4900 940 T 6400 1090"
+          d="M -100 1100 Q 1200 840 2800 1110 T 5600 1000 T 7100 1150"
           stroke="rgba(52, 211, 153, 0.1)"
           strokeWidth="3"
         />
         <path
-          d="M -100 1980 Q 1300 1710 2900 2020 T 5200 1870 T 6400 2050"
+          d="M -100 2110 Q 1500 1840 3300 2150 T 5900 1980 T 7100 2180"
           stroke="rgba(147, 197, 253, 0.1)"
           strokeWidth="3"
         />
         <path
-          d="M -100 2940 Q 1400 3180 3100 2910 T 5400 3080 T 6400 2920"
+          d="M -100 3140 Q 1600 3380 3500 3110 T 6000 3280 T 7100 3120"
           stroke="rgba(251, 191, 36, 0.1)"
           strokeWidth="3"
         />
         <path
-          d="M -100 3890 Q 1600 3660 3150 3890 T 6400 3810"
+          d="M -100 4140 Q 1800 3900 3500 4140 T 7100 4060"
           stroke="rgba(52, 211, 153, 0.12)"
           strokeWidth="3"
         />

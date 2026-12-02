@@ -20,7 +20,7 @@ export function VideoTheaterModal({ video, onClose }: VideoTheaterModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-2 backdrop-blur-sm sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -30,21 +30,21 @@ export function VideoTheaterModal({ video, onClose }: VideoTheaterModalProps) {
         className="flex w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-[#0F172A] text-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-          <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
+        <div className="flex items-center justify-between gap-2 border-b border-white/10 px-3.5 py-3 sm:px-5 sm:py-3.5">
+          <div className="min-w-0">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
               {video.axis} · Diapositiva {video.slideOrigin}
             </span>
-            <h3 className="text-base font-bold text-white">{video.title}</h3>
+            <h3 className="truncate text-sm font-bold text-white sm:text-base">{video.title}</h3>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <a
               href={video.viewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20"
+              className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20 sm:px-3"
             >
-              Abrir en Drive
+              <span className="hidden sm:inline">Abrir en </span>Drive
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
             <button
@@ -63,7 +63,7 @@ export function VideoTheaterModal({ video, onClose }: VideoTheaterModalProps) {
             src={video.embedUrl}
             title={video.title}
             className="h-full w-full border-0"
-            allow="autoplay; fullscreen"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
           />
         </div>

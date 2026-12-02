@@ -7,6 +7,7 @@ import {
   WORLD_WIDTH,
 } from '../../data/spatialLayout';
 import { DriveVideo, SlideImage } from '../../types/presentation';
+import { MobileStageCard } from './MobileStageCard';
 import { PreziHud } from './PreziHud';
 import { SpatialIsland } from './SpatialIsland';
 import { SummitAnalyticsIsland } from './SummitAnalyticsIsland';
@@ -24,31 +25,46 @@ interface PreziStageProps {
   onOpenVideoTheater: (video: DriveVideo) => void;
 }
 
+function isCompactViewport(vw: number, vh: number): boolean {
+  return vw < 768 || vh < 540;
+}
+
 function computeStopCamera(
   stop: SpatialNodeConfig,
   vw: number,
   vh: number
 ): CameraState {
-  const usableW = Math.max(280, vw - 76);
-  const usableH = Math.max(260, vh - 150);
+  if (isCompactViewport(vw, vh)) {
+    return {
+      worldX: stop.x,
+      worldY: stop.y,
+      scale: 0.34,
+    };
+  }
+  const usableW = Math.max(280, vw - 48);
+  const usableH = Math.max(260, vh - 142);
   const fitScale = Math.min(usableW / stop.width, usableH / stop.height);
-  const scale = Math.max(0.28, Math.min(1.12, fitScale));
+  const scale = Math.max(0.38, Math.min(1.12, fitScale));
   return {
     worldX: stop.x,
-    worldY: stop.y + 8 / scale,
+    worldY: stop.y + 4 / scale,
     scale,
   };
 }
 
 function computePanoramaCamera(vw: number, vh: number): CameraState {
-  const usableW = Math.max(300, vw - 48);
-  const usableH = Math.max(280, vh - 135);
+  const usableW = Math.max(280, vw - 32);
+  const usableH = Math.max(260, vh - 135);
   const fitScale = Math.min(usableW / WORLD_WIDTH, usableH / WORLD_HEIGHT);
   return {
     worldX: WORLD_WIDTH / 2,
     worldY: WORLD_HEIGHT / 2,
-    scale: Math.max(0.1, Math.min(0.42, fitScale)),
+    scale: Math.max(0.055, Math.min(0.42, fitScale)),
   };
+}
+
+function getTouchDistance(t1: React.Touch, t2: React.Touch): number {
+  return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
 }
 
 export function PreziStage({
@@ -94,6 +110,19 @@ export function PreziStage({
     moved: false,
   });
 
+  // Two-finger pinch-to-zoom state
+  const pinchRef = useRef<{
+    active: boolean;
+    startDist: number;
+    startScale: number;
+  }>({
+    active: false,
+    startDist: 0,
+    startScale: 1,
+  });
+
+  const justDraggedRef = useRef(false);
+
   // Measure stage cleanly on resize
   useEffect(() => {
     const el = stageRef.current;
@@ -130,6 +159,8 @@ export function PreziStage({
     document.addEventListener('fullscreenchange', onFsChange);
     return () => document.removeEventListener('fullscreenchange', onFsChange);
   }, []);
+
+  const isCompactMode = isCompactViewport(viewport.w, viewport.h);
 
   const flyToStop = useCallback(
     (id: string) => {
@@ -205,9 +236,10 @@ export function PreziStage({
   }, [flyToPanorama, handleNext, handlePrev, pauseKeyboard, toggleFullscreen]);
 
   const handleZoomStep = (factor: number) => {
-    const nextScale = Math.max(0.12, Math.min(1.45, camera.scale * factor));
+    const minScale = isCompactMode ? 0.055 : 0.12;
+    const nextScale = Math.max(minScale, Math.min(1.45, camera.scale * factor));
     setIsAnimating(true);
-    if (nextScale < 0.44 && activeStopId !== null) {
+    if (!isCompactMode && nextScale < 0.36 && activeStopId !== null) {
       setActiveStopId(null);
     }
     setCamera((prev) => ({
@@ -223,19 +255,20 @@ export function PreziStage({
     if (target.closest('[data-allow-scroll]')) return;
 
     const factor = e.deltaY < 0 ? 1.1 : 0.9;
-    const nextScale = Math.max(0.12, Math.min(1.45, camera.scale * factor));
+    const minScale = isCompactMode ? 0.055 : 0.12;
+    const nextScale = Math.max(minScale, Math.min(1.45, camera.scale * factor));
     setIsAnimating(false);
-    if (nextScale < 0.44 && activeStopId !== null) {
+    if (!isCompactMode && nextScale < 0.36 && activeStopId !== null) {
       setActiveStopId(null);
     }
     setCamera((prev) => ({ ...prev, scale: nextScale }));
   };
 
-  // Pointer drag-to-pan
+  // Pointer drag-to-pan (1 finger or mouse)
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
+    if (e.button !== 0 || pinchRef.current.active) return;
     const target = e.target as HTMLElement;
-    if (target.closest('button, a, iframe, input, select')) return;
+    if (target.closest('button, a, iframe, input, select, [data-allow-scroll]')) return;
 
     dragRef.current = {
       active: true,
@@ -248,7 +281,7 @@ export function PreziStage({
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active) return;
+    if (!dragRef.current.active || pinchRef.current.active) return;
     const dx = e.clientX - dragRef.current.startX;
     const dy = e.clientY - dragRef.current.startY;
     if (!dragRef.current.moved && Math.hypot(dx, dy) < 6) return;
@@ -263,27 +296,62 @@ export function PreziStage({
   };
 
   const handlePointerUp = () => {
+    if (dragRef.current.moved) {
+      justDraggedRef.current = true;
+      window.setTimeout(() => {
+        justDraggedRef.current = false;
+      }, 60);
+    }
     dragRef.current.active = false;
+  };
+
+  // Two-finger pinch-to-zoom on mobile Panorama
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length === 2 && activeStopId === null) {
+      dragRef.current.active = false;
+      pinchRef.current = {
+        active: true,
+        startDist: getTouchDistance(e.touches[0], e.touches[1]),
+        startScale: camera.scale,
+      };
+    }
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (pinchRef.current.active && e.touches.length === 2) {
+      const dist = getTouchDistance(e.touches[0], e.touches[1]);
+      if (pinchRef.current.startDist > 0) {
+        const nextScale = Math.max(
+          0.055,
+          Math.min(0.85, pinchRef.current.startScale * (dist / pinchRef.current.startDist))
+        );
+        setIsAnimating(false);
+        setCamera((prev) => ({ ...prev, scale: nextScale }));
+      }
+    }
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length < 2) {
+      pinchRef.current.active = false;
+    }
   };
 
   const tx = Math.round((viewport.w / 2 - camera.worldX * camera.scale) * 100) / 100;
   const ty = Math.round((viewport.h / 2 - camera.worldY * camera.scale) * 100) / 100;
   const roundedScale = Math.round(camera.scale * 10000) / 10000;
-  const isPanoramaView = activeStopId === null || camera.scale < 0.44;
+  const isPanoramaView =
+    activeStopId === null || isCompactMode || camera.scale < 0.36;
 
   return (
     <div
       ref={stageRef}
-      onWheel={handleWheel}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerLeave={handlePointerUp}
-      className="relative h-screen w-screen cursor-grab overflow-hidden bg-[#061713] select-none active:cursor-grabbing"
+      className="relative h-dvh w-screen overflow-hidden bg-[#061713] select-none"
     >
       <PreziHud
         activeStopId={activeStopId}
         scale={camera.scale}
+        isCompactMode={isCompactMode}
         isFullscreen={isFullscreen}
         onSelectStop={flyToStop}
         onOpenPanorama={flyToPanorama}
@@ -293,55 +361,85 @@ export function PreziStage({
         onToggleFullscreen={toggleFullscreen}
       />
 
-      {/* 2D Spatial Camera World */}
+      {/* Interactive Touch/Mouse Layer for 2D Spatial Camera World */}
       <div
-        style={{
-          width: WORLD_WIDTH,
-          height: WORLD_HEIGHT,
-          transformOrigin: '0 0',
-          transform: `translate(${tx}px, ${ty}px) scale(${roundedScale})`,
-          transition: isAnimating
-            ? 'transform 850ms cubic-bezier(0.22, 1, 0.36, 1)'
-            : 'none',
+        onWheel={handleWheel}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerLeave={handlePointerUp}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onClickCapture={(e) => {
+          if (justDraggedRef.current) {
+            e.stopPropagation();
+            e.preventDefault();
+          }
         }}
-        className="relative"
+        className="h-full w-full cursor-grab touch-none active:cursor-grabbing"
       >
-        <TopographicBackdrop activeStopId={activeStopId} />
+        <div
+          style={{
+            width: WORLD_WIDTH,
+            height: WORLD_HEIGHT,
+            transformOrigin: '0 0',
+            transform: `translate(${tx}px, ${ty}px) scale(${roundedScale})`,
+            transition: isAnimating
+              ? 'transform 850ms cubic-bezier(0.22, 1, 0.36, 1)'
+              : 'none',
+          }}
+          className="relative"
+        >
+          <TopographicBackdrop activeStopId={activeStopId} />
 
-        {SPATIAL_STOPS.map((node) => {
-          const isFocused = activeStopId === node.id && !isPanoramaView;
-          if (node.kind === 'analytics') {
+          {SPATIAL_STOPS.map((node) => {
+            const isFocused = !isCompactMode && activeStopId === node.id && !isPanoramaView;
+            if (node.kind === 'analytics') {
+              return (
+                <SummitAnalyticsIsland
+                  key={node.id}
+                  node={node}
+                  isFocused={isFocused}
+                  isPanorama={isPanoramaView}
+                  onFocusNode={flyToStop}
+                  onOpenVideoTheater={onOpenVideoTheater}
+                />
+              );
+            }
+
+            const slide = SLIDES_PART_1.find((s) => s.slideNumber === node.slideNumber);
+            if (!slide) return null;
+
             return (
-              <SummitAnalyticsIsland
+              <SpatialIsland
                 key={node.id}
                 node={node}
+                slide={slide}
                 isFocused={isFocused}
                 isPanorama={isPanoramaView}
                 onFocusNode={flyToStop}
+                onNextNode={handleNext}
+                onOpenPanorama={flyToPanorama}
+                onInspectImages={onInspectImages}
                 onOpenVideoTheater={onOpenVideoTheater}
               />
             );
-          }
-
-          const slide = SLIDES_PART_1.find((s) => s.slideNumber === node.slideNumber);
-          if (!slide) return null;
-
-          return (
-            <SpatialIsland
-              key={node.id}
-              node={node}
-              slide={slide}
-              isFocused={isFocused}
-              isPanorama={isPanoramaView}
-              onFocusNode={flyToStop}
-              onNextNode={handleNext}
-              onOpenPanorama={flyToPanorama}
-              onInspectImages={onInspectImages}
-              onOpenVideoTheater={onOpenVideoTheater}
-            />
-          );
-        })}
+          })}
+        </div>
       </div>
+
+      {/* Responsive Mobile Focused Stage (outside touch-none layer for native scroll) */}
+      {isCompactMode && activeStopId !== null && (
+        <MobileStageCard
+          activeStopId={activeStopId}
+          onNextNode={handleNext}
+          onPrevNode={handlePrev}
+          onOpenPanorama={flyToPanorama}
+          onInspectImages={onInspectImages}
+          onOpenVideoTheater={onOpenVideoTheater}
+        />
+      )}
     </div>
   );
 }

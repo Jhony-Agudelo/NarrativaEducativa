@@ -1,7 +1,7 @@
 import { TimelineStageId } from '../types/presentation';
 
-export const WORLD_WIDTH = 6300;
-export const WORLD_HEIGHT = 4840;
+export const WORLD_WIDTH = 7000;
+export const WORLD_HEIGHT = 5160;
 
 export type SpatialStopKind = 'slide' | 'analytics';
 
@@ -29,10 +29,10 @@ export const SPATIAL_STOPS: SpatialNodeConfig[] = [
     stageId: 'identidad',
     label: '01 · Portada',
     shortTitle: 'La Fábrica de Sueños',
-    x: 780,
-    y: 590,
-    width: 1080,
-    height: 620,
+    x: 820,
+    y: 620,
+    width: 1140,
+    height: 640,
     accentHex: '#34D399',
   },
   {
@@ -43,10 +43,10 @@ export const SPATIAL_STOPS: SpatialNodeConfig[] = [
     stageId: 'identidad',
     label: '02 · Belalcázar',
     shortTitle: 'PTAFI 3.0 en El Águila',
-    x: 2120,
-    y: 490,
-    width: 1000,
-    height: 610,
+    x: 2280,
+    y: 530,
+    width: 1120,
+    height: 640,
     accentHex: '#34D399',
   },
   {
@@ -57,10 +57,10 @@ export const SPATIAL_STOPS: SpatialNodeConfig[] = [
     stageId: 'identidad',
     label: '03 · Multicultural',
     shortTitle: '70% Emberá · 30% Mestizo',
-    x: 3440,
-    y: 600,
-    width: 1020,
-    height: 620,
+    x: 3740,
+    y: 630,
+    width: 1140,
+    height: 650,
     accentHex: '#F59E0B',
   },
   {
@@ -71,10 +71,10 @@ export const SPATIAL_STOPS: SpatialNodeConfig[] = [
     stageId: 'identidad',
     label: '04 · 7 Sedes',
     shortTitle: '374 Est. · 32 Docentes',
-    x: 4800,
-    y: 500,
-    width: 1020,
-    height: 620,
+    x: 5220,
+    y: 530,
+    width: 1140,
+    height: 650,
     accentHex: '#38BDF8',
   },
   {
@@ -85,10 +85,10 @@ export const SPATIAL_STOPS: SpatialNodeConfig[] = [
     stageId: 'fundamentos',
     label: '05 · Propósito CRESE',
     shortTitle: 'Circular 49 de 2023',
-    x: 5260,
-    y: 1460,
-    width: 1040,
-    height: 630,
+    x: 5700,
+    y: 1560,
+    width: 1160,
+    height: 660,
     accentHex: '#60A5FA',
   },
   {
@@ -99,10 +99,10 @@ export const SPATIAL_STOPS: SpatialNodeConfig[] = [
     stageId: 'fundamentos',
     label: '06 · Escenarios',
     shortTitle: 'Talentos y Territorio',
-    x: 3920,
-    y: 1570,
-    width: 1020,
-    height: 620,
+    x: 4220,
+    y: 1660,
+    width: 1140,
+    height: 650,
     accentHex: '#60A5FA',
   },
   {
@@ -113,10 +113,10 @@ export const SPATIAL_STOPS: SpatialNodeConfig[] = [
     stageId: 'centros-2024-2025',
     label: '07 · Inicio 2024',
     shortTitle: 'Participación Activa',
-    x: 2580,
-    y: 1460,
-    width: 1000,
-    height: 610,
+    x: 2760,
+    y: 1560,
+    width: 1120,
+    height: 640,
     accentHex: '#FBBF24',
   },
   {
@@ -127,10 +127,10 @@ export const SPATIAL_STOPS: SpatialNodeConfig[] = [
     stageId: 'centros-2024-2025',
     label: '08 · 6 Centros Base',
     shortTitle: 'Rueda de Centros 2024',
-    x: 1240,
-    y: 1560,
-    width: 1020,
-    height: 630,
+    x: 1300,
+    y: 1660,
+    width: 1160,
+    height: 670,
     accentHex: '#FBBF24',
   },
   {
@@ -141,10 +141,10 @@ export const SPATIAL_STOPS: SpatialNodeConfig[] = [
     stageId: 'fundamentos',
     label: '09 · Tiempo Escolar',
     shortTitle: 'Inclusión y Trayectorias',
-    x: 800,
-    y: 2500,
-    width: 1000,
-    height: 610,
+    x: 820,
+    y: 2660,
+    width: 1120,
+    height: 640,
     accentHex: '#60A5FA',
   },
   {
@@ -155,10 +155,10 @@ export const SPATIAL_STOPS: SpatialNodeConfig[] = [
     stageId: 'centros-2024-2025',
     label: '10 · Expansión 2025',
     shortTitle: 'Todas las Sedes + CRESE',
-    x: 2120,
-    y: 2400,
-    width: 1000,
-    height: 610,
+    x: 2280,
+    y: 2560,
+    width: 1120,
+    height: 640,
     accentHex: '#FBBF24',
   },
   {
@@ -169,10 +169,10 @@ export const SPATIAL_STOPS: SpatialNodeConfig[] = [
     stageId: 'centros-2024-2025',
     label: '11 · Hito Logros',
     shortTitle: 'Balance 2024–2025',
-    x: 3420,
-    y: 2500,
-    width: 960,
-    height: 560,
+    x: 3740,
+    y: 2660,
+    width: 1060,
+    height: 590,
     accentHex: '#F59E0B',
   },
   {
@@ -183,10 +183,10 @@ export const SPATIAL_STOPS: SpatialNodeConfig[] = [
     stageId: 'evidencias-video',
     label: '12 · Videos (1–4)',
     shortTitle: 'Sala de Cine Drive I',
-    x: 4820,
-    y: 2410,
-    width: 1080,
-    height: 630,
+    x: 5220,
+    y: 2560,
+    width: 1180,
+    height: 670,
     accentHex: '#FB7185',
   },
   {
@@ -197,10 +197,10 @@ export const SPATIAL_STOPS: SpatialNodeConfig[] = [
     stageId: 'evidencias-video',
     label: '13 · Videos (5–7)',
     shortTitle: 'Sala de Cine Drive II',
-    x: 5220,
-    y: 3380,
-    width: 1080,
-    height: 630,
+    x: 5700,
+    y: 3620,
+    width: 1180,
+    height: 660,
     accentHex: '#FB7185',
   },
   {
@@ -211,10 +211,10 @@ export const SPATIAL_STOPS: SpatialNodeConfig[] = [
     stageId: 'acompanamiento-gestiones',
     label: '14 · Metodología',
     shortTitle: 'Aprender Haciendo',
-    x: 3880,
-    y: 3480,
-    width: 1000,
-    height: 610,
+    x: 4220,
+    y: 3720,
+    width: 1120,
+    height: 640,
     accentHex: '#34D399',
   },
   {
@@ -225,10 +225,10 @@ export const SPATIAL_STOPS: SpatialNodeConfig[] = [
     stageId: 'acompanamiento-gestiones',
     label: '15 · Rodas 7 Sedes',
     shortTitle: 'Docentes y Familias',
-    x: 2560,
-    y: 3380,
-    width: 1040,
-    height: 630,
+    x: 2760,
+    y: 3620,
+    width: 1160,
+    height: 660,
     accentHex: '#34D399',
   },
   {
@@ -239,10 +239,10 @@ export const SPATIAL_STOPS: SpatialNodeConfig[] = [
     stageId: 'acompanamiento-gestiones',
     label: '16 · Gestiones',
     shortTitle: 'Robótica y Alianzas',
-    x: 1240,
-    y: 3460,
-    width: 1020,
-    height: 620,
+    x: 1300,
+    y: 3700,
+    width: 1140,
+    height: 660,
     accentHex: '#FBBF24',
   },
   {
@@ -252,20 +252,20 @@ export const SPATIAL_STOPS: SpatialNodeConfig[] = [
     stageId: 'resultados',
     label: '17 · Mirador Ejecutivo',
     shortTitle: 'Resultados y Análisis',
-    x: 3150,
-    y: 4320,
-    width: 1240,
-    height: 680,
+    x: 3500,
+    y: 4620,
+    width: 1340,
+    height: 740,
     accentHex: '#34D399',
   },
 ];
 
 export const CONSTELLATION_LABELS = [
-  { x: 2790, y: 120, title: 'ETAPA I · IDENTIDAD, TERRITORIO Y MULTICULTURALIDAD', color: '#6EE7B7' },
-  { x: 3200, y: 1060, title: 'ETAPA II · PROPÓSITO PTAFI 3.0, CRESE Y NACIMIENTO 2024', color: '#93C5FD' },
-  { x: 2800, y: 2010, title: 'ETAPA III · CONSOLIDACIÓN 2025 Y SALA DE VIDEOS DRIVE', color: '#FCD34D' },
-  { x: 3200, y: 2970, title: 'ETAPA IV · METODOLOGÍA VIVENCIAL, RODAS Y GESTIONES', color: '#FDA4AF' },
-  { x: 3150, y: 3910, title: 'CUMBRE · MIRADOR DIRECTIVO DE RESULTADOS Y ANÁLISIS', color: '#6EE7B7' },
+  { x: 3020, y: 120, title: 'ETAPA I · IDENTIDAD, TERRITORIO Y MULTICULTURALIDAD', color: '#6EE7B7' },
+  { x: 3500, y: 1120, title: 'ETAPA II · PROPÓSITO PTAFI 3.0, CRESE Y NACIMIENTO 2024', color: '#93C5FD' },
+  { x: 3020, y: 2130, title: 'ETAPA III · CONSOLIDACIÓN 2025 Y SALA DE VIDEOS DRIVE', color: '#FCD34D' },
+  { x: 3500, y: 3160, title: 'ETAPA IV · METODOLOGÍA VIVENCIAL, RODAS Y GESTIONES', color: '#FDA4AF' },
+  { x: 3500, y: 4160, title: 'CUMBRE · MIRADOR DIRECTIVO DE RESULTADOS Y ANÁLISIS', color: '#6EE7B7' },
 ];
 
 /** Builds a smooth cubic bezier flight path linking all spatial stops */
@@ -278,8 +278,8 @@ export function buildFlightPathSvg(stops: SpatialNodeConfig[]): string {
     const dx = next.x - curr.x;
     const dy = next.y - curr.y;
 
-    if (Math.abs(dy) > 450 && Math.abs(dx) < 600) {
-      const sideOffset = curr.x > 3000 ? 480 : -480;
+    if (Math.abs(dy) > 450 && Math.abs(dx) < 650) {
+      const sideOffset = curr.x > 3400 ? 520 : -520;
       d += ` C ${curr.x + sideOffset} ${curr.y + dy * 0.25}, ${next.x + sideOffset} ${next.y - dy * 0.25}, ${next.x} ${next.y}`;
     } else {
       const cx1 = curr.x + dx * 0.45;

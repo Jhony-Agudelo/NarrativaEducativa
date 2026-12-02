@@ -23,7 +23,7 @@ export function App() {
   };
 
   return (
-    <main className="h-screen w-screen overflow-hidden bg-[#061713] text-white">
+    <main className="h-dvh w-screen overflow-hidden bg-[#061713] text-white">
       <PreziStage
         pauseKeyboard={Boolean(lightbox || theaterVideo)}
         onInspectImages={handleInspectImages}
