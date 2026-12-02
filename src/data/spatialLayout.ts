@@ -245,7 +245,7 @@ export const SPATIAL_STOPS: SpatialNodeConfig[] = [
     slideNumber: 15,
     slideNumbersIncluded: [15],
     stageId: 'acompanamiento-gestiones',
-    label: '15 · Rodas 7 Sedes',
+    label: '15 · Rondas 7 Sedes',
     shortTitle: 'Docentes y Familias',
     x: 6640,
     y: 2640,

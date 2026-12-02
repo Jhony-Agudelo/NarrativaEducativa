@@ -478,16 +478,16 @@ export const SLIDES_PART_1: PresentationSlide[] = [
     stageId: 'acompanamiento-gestiones',
     yearTag: 'Acompañamiento Situado · 2024–2025',
     hook: 'Comunidad educativa articulada',
-    title: 'Acompañamiento a docentes, rodas pedagógicas y vínculo escuela–familia',
+    title: 'Acompañamiento a docentes, rondas pedagógicas y vínculo escuela–familia',
     paragraphs: [
       'Desde el año 2024, la Institución Educativa El Águila fortaleció un acompañamiento situado constante por parte del Tutor PTAFI en las sedes Simón Bolívar, La Cascada, La Zainera, La Betulia, Alto Bonito, Sede Principal y La Elvira.',
-      'A través de las rodas pedagógicas, docentes y tutor han trabajado colaborativamente para mejorar las prácticas y avanzar hacia una formación integral que responde al contexto y a lo socioemocional. Además, los padres de familia se han vinculado mediante actividades distintas a las tareas, integrándose como una verdadera comunidad educativa.',
+      'A través de las rondas pedagógicas, docentes y tutor han trabajado colaborativamente para mejorar las prácticas y avanzar hacia una formación integral que responde al contexto y a lo socioemocional. Además, los padres de familia se han vinculado mediante actividades distintas a las tareas, integrándose como una verdadera comunidad educativa.',
     ],
     images: [
       {
-        src: '/slides/slide-15-rodas-docentes.png',
-        alt: 'Sesiones de trabajo colaborativo y rodas pedagógicas entre tutor y docentes en varias sedes',
-        caption: 'Rodas pedagógicas y co-diseño didáctico en las 7 sedes',
+        src: '/slides/slide-15-rondas-docentes.png',
+        alt: 'Sesiones de trabajo colaborativo y rondas pedagógicas entre tutor y docentes en varias sedes',
+        caption: 'Rondas pedagógicas y co-diseño didáctico en las 7 sedes',
         orientation: 'portrait',
       },
       {
