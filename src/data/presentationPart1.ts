@@ -485,7 +485,7 @@ export const SLIDES_PART_1: PresentationSlide[] = [
     ],
     images: [
       {
-        src: '/slides/slide-15-rondas-docentes.png',
+        src: '/slides/slide-15-rodas-docentes.png',
         alt: 'Sesiones de trabajo colaborativo y rondas pedagógicas entre tutor y docentes en varias sedes',
         caption: 'Rondas pedagógicas y co-diseño didáctico en las 7 sedes',
         orientation: 'portrait',
